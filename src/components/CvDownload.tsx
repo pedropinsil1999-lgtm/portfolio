@@ -136,7 +136,7 @@ export default function CvDownload() {
                 {"↓\uFE0E"}
               </span>
             </a>
-            <span className="label text-[0.95rem] text-branco/40">
+            <span className="label text-[0.95rem] text-branco/60">
               {t.cv.meta} · {active.size}
             </span>
           </div>

@@ -94,17 +94,17 @@ export type Site = {
   summary: Localized;
 };
 
-/** Visual direction pieces (all 1080×1350, 4:5). */
+/** Visual direction pieces (all 1080×1350, 4:5). Real client work leads; the AI concept closes. */
 export const arts: Art[] = [
   {
-    slug: "its-your-time",
-    src: "/work/its-your-time.png",
-    title: "It's Your Time",
-    kind: { pt: "Composição com IA", en: "AI composition" },
-    client: { pt: "Walkee · conceito", en: "Walkee · concept" },
+    slug: "adocao",
+    src: "/work/adocao.jpg",
+    title: "Feira de Adoção",
+    kind: { pt: "Campanha interna", en: "Internal campaign" },
+    client: { pt: "ArcelorMittal · comunicação interna", en: "ArcelorMittal · internal comms" },
     about: {
-      pt: "Anúncio conceitual para um app que conecta corredores mesmo à distância. A cena foi composta com imagem gerada por IA e finalizada com tratamento de cor e granulado; os comentários flutuando sobre a foto trazem a ideia de comunidade para dentro da imagem.",
-      en: "Concept ad for an app that connects runners even when they're apart. The scene was composed from an AI-generated image and finished with colour grading and grain; the comments floating over the photo bring the idea of community into the picture.",
+      pt: "Comunicado para uma feira de adoção de animais na unidade de Barra Mansa. A foto ao fundo cria o clima, o cachorro em primeiro plano prende o olhar e o bloco de informações deixa data, horário e local fáceis de achar.",
+      en: "Notice for a pet adoption fair at the Barra Mansa plant. The background photo sets the mood, the dog up front catches the eye and the info block keeps date, time and place easy to find.",
     },
   },
   {
@@ -130,17 +130,6 @@ export const arts: Art[] = [
     },
   },
   {
-    slug: "adocao",
-    src: "/work/adocao.jpg",
-    title: "Feira de Adoção",
-    kind: { pt: "Campanha interna", en: "Internal campaign" },
-    client: { pt: "ArcelorMittal · comunicação interna", en: "ArcelorMittal · internal comms" },
-    about: {
-      pt: "Comunicado para uma feira de adoção de animais na unidade de Barra Mansa. A foto ao fundo cria o clima, o cachorro em primeiro plano prende o olhar e o bloco de informações deixa data, horário e local fáceis de achar.",
-      en: "Notice for a pet adoption fair at the Barra Mansa plant. The background photo sets the mood, the dog up front catches the eye and the info block keeps date, time and place easy to find.",
-    },
-  },
-  {
     slug: "criancas",
     src: "/work/criancas.png",
     title: "Dia das Crianças",
@@ -160,6 +149,17 @@ export const arts: Art[] = [
     about: {
       pt: "Estudo para a BIC Cristal a partir da frase “ideias só existem de verdade quando ganham forma”. As canetas saem do quadro como se o tivessem desenhado, e o balão feito à mão fecha o raciocínio.",
       en: "Study for BIC Cristal built on the line “ideas only truly exist once they take shape”. The pens rise out of the frame as if they had drawn it, and the hand-drawn bubble completes the thought.",
+    },
+  },
+  {
+    slug: "its-your-time",
+    src: "/work/its-your-time.png",
+    title: "It's Your Time",
+    kind: { pt: "Composição com IA", en: "AI composition" },
+    client: { pt: "Walkee · conceito", en: "Walkee · concept" },
+    about: {
+      pt: "Anúncio conceitual para um app que conecta corredores mesmo à distância. A cena foi composta com imagem gerada por IA e finalizada com tratamento de cor e granulado; os comentários flutuando sobre a foto trazem a ideia de comunidade para dentro da imagem.",
+      en: "Concept ad for an app that connects runners even when they're apart. The scene was composed from an AI-generated image and finished with colour grading and grain; the comments floating over the photo bring the idea of community into the picture.",
     },
   },
 ];

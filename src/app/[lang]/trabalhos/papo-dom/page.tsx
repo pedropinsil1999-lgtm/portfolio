@@ -8,11 +8,19 @@ import HoverArrow from "@/components/ui/HoverArrow";
 import VideoPlayer from "@/components/ui/VideoPlayer";
 import { papoDom as c } from "@/content/papoDom";
 import { hasLocale } from "@/i18n/config";
+import { pageMeta } from "@/lib/seo";
 import { getDictionary } from "@/i18n/dictionaries";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/trabalhos/papo-dom">): Promise<Metadata> {
   const { lang } = await params;
-  return hasLocale(lang) ? { title: `${c.title} · ${c.subtitle[lang]}` } : {};
+  if (!hasLocale(lang)) return {};
+  return pageMeta(lang, "/trabalhos/papo-dom", {
+    title: `${c.title} · ${c.subtitle[lang]}`,
+    description:
+      lang === "pt"
+        ? "Papo Dom, evento universitário na AEDB em Resende: identidade visual (em dupla), site e motion design por Pedro Henrique."
+        : "Papo Dom, a university event at AEDB in Resende, Brazil: visual identity (in a pair), website and motion design by Pedro Henrique.",
+  });
 }
 
 function Head({ label, title, text }: { label: string; title: string; text?: string }) {
@@ -144,7 +152,7 @@ export default async function PapoDomCase({ params }: PageProps<"/[lang]/trabalh
             {c.instagram.handle} <HoverArrow />
           </a>
         </div>
-        <p className="mt-12 max-w-2xl label text-[0.9rem] text-fg/45">{c.credits[lang]}</p>
+        <p className="mt-12 max-w-2xl label text-[0.9rem] text-fg/60">{c.credits[lang]}</p>
       </section>
 
       <CtaSection lang={lang} t={t} />

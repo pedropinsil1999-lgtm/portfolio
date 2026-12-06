@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta, SITE_URL } from "@/lib/seo";
 import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { Dela_Gothic_One, Dosis, Great_Vibes, Inter } from "next/font/google";
@@ -47,10 +48,13 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const { meta } = getDictionary(lang);
+  const base = pageMeta(lang, "", { description: meta.description });
   return {
+    ...base,
+    metadataBase: new URL(SITE_URL),
     title: { default: meta.title, template: "%s | Pedro Henrique" },
-    description: meta.description,
-    alternates: { languages: { "pt-BR": "/pt", en: "/en" } },
+    openGraph: { ...base.openGraph, title: meta.title },
+    authors: [{ name: "Pedro Henrique Pinheiro Silva" }],
   };
 }
 

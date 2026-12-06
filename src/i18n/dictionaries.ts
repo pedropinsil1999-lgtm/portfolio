@@ -3,11 +3,13 @@ import type { Locale } from "./config";
 type Card = {
   index: string;
   title: [string, string];
+  /** How the title reads aloud, when the two halves are one word. */
+  spoken?: string;
   text: string;
   tags: string[];
 };
 
-type Placeholder = { title: string; index: string; note: string };
+type Placeholder = { title: string; note: string };
 
 export type Dictionary = {
   meta: { title: string; description: string };
@@ -123,6 +125,7 @@ const pt: Dictionary = {
       {
         index: "02",
         title: ["Áudio", "visual"],
+        spoken: "Audiovisual",
         text: "Roteiro, captação e edição com ritmo do primeiro ao último segundo.",
         tags: ["Roteiro", "Captação", "Edição", "Motion"],
       },
@@ -165,17 +168,14 @@ const pt: Dictionary = {
   pages: {
     work: {
       title: "Trabalhos",
-      index: "01 | Trabalhos",
       note: "Direção visual e sites de conversão. Uma seleção do que faço quando a ideia precisa chegar inteira.",
     },
     about: {
       title: "Sobre",
-      index: "02 | Sobre",
       note: "Designer de comunicação em Resende, RJ. Da comunicação corporativa à direção visual, ao vídeo e à web.",
     },
     contact: {
       title: "Contato",
-      index: "03 | Contato",
       note: "Para vagas e projetos. Pelo WhatsApp eu respondo mais rápido.",
     },
   },
@@ -302,17 +302,14 @@ const en: Dictionary = {
   pages: {
     work: {
       title: "Work",
-      index: "01 | Work",
       note: "Visual direction and conversion websites. A selection of what I do when an idea needs to land whole.",
     },
     about: {
       title: "About",
-      index: "02 | About",
       note: "Communication designer in Resende, Brazil. From corporate communications to visual direction, film and the web.",
     },
     contact: {
       title: "Contact",
-      index: "03 | Contact",
       note: "For roles and projects. WhatsApp is where I reply fastest.",
     },
   },

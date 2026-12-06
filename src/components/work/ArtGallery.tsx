@@ -80,7 +80,7 @@ export default function ArtGallery({ items }: { items: Art[] }) {
                 <p className="label text-[0.75rem] text-fg/50 sm:text-[0.95rem]">{art.kind[lang]}</p>
                 <h3 className="mt-1 font-display text-base leading-tight text-fg sm:mt-2 sm:text-xl md:text-2xl">{art.title}</h3>
               </div>
-              <span className="label hidden text-[0.95rem] text-fg/40 sm:inline">{pad(i + 1)}</span>
+              <span className="label hidden text-[0.95rem] text-fg/60 sm:inline">{pad(i + 1)}</span>
             </div>
           </button>
         ))}
@@ -122,9 +122,13 @@ function Viewer({
     // Also hides the site header (see globals.css), so nothing can cover the
     // viewer's own controls whatever layer the header ends up on.
     document.documentElement.classList.add("viewer-open");
+    // The page behind is out of reach (Tab, screen readers) while it is open.
+    const behind = [...document.querySelectorAll<HTMLElement>(".site-header, main, footer")];
+    behind.forEach((el) => (el.inert = true));
     closeButton.current?.focus({ preventScroll: true });
     return () => {
       smooth?.start();
+      behind.forEach((el) => (el.inert = false));
       document.documentElement.style.overflow = "";
       document.documentElement.classList.remove("viewer-open");
     };

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { useI18n } from "@/i18n/I18nProvider";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -15,6 +16,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export default function CaseCarousel({ slides, label }: { slides: string[]; label: string }) {
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
+  const { lang } = useI18n();
+  const [prevLabel, nextLabel] = lang === "pt" ? ["Slide anterior", "Próximo slide"] : ["Previous slide", "Next slide"];
 
   // Follow the slide closest to the start of the track.
   useEffect(() => {
@@ -52,7 +55,9 @@ export default function CaseCarousel({ slides, label }: { slides: string[]; labe
       <div
         ref={track}
         className="-mx-6 flex snap-x snap-mandatory overflow-x-auto scroll-px-6 px-6 [scrollbar-width:none] md:-mx-12 md:scroll-px-12 md:px-12 [&::-webkit-scrollbar]:hidden"
+        role="region"
         aria-label={label}
+        tabIndex={0}
       >
         {slides.map((src, i) => (
           <div
@@ -70,7 +75,7 @@ export default function CaseCarousel({ slides, label }: { slides: string[]; labe
         ))}
       </div>
       <div className="mt-6 flex items-center gap-3">
-        <button type="button" onClick={() => go(-1)} disabled={index === 0} className={button} aria-label="←">
+        <button type="button" onClick={() => go(-1)} disabled={index === 0} className={button} aria-label={prevLabel}>
           {"←︎"}
         </button>
         <button
@@ -78,7 +83,7 @@ export default function CaseCarousel({ slides, label }: { slides: string[]; labe
           onClick={() => go(1)}
           disabled={index === slides.length - 1}
           className={button}
-          aria-label="→"
+          aria-label={nextLabel}
         >
           {"→︎"}
         </button>

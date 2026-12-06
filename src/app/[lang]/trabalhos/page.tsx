@@ -14,13 +14,21 @@ import VideoShowcase from "@/components/work/VideoShowcase";
 import { ambientes, arts, sites, videos } from "@/content/work";
 import FeaturedCase from "@/components/work/FeaturedCase";
 import { hasLocale } from "@/i18n/config";
+import { pageMeta } from "@/lib/seo";
 import { getDictionary } from "@/i18n/dictionaries";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/trabalhos">): Promise<Metadata> {
   const { lang } = await params;
-  return hasLocale(lang) ? { title: getDictionary(lang).pages.work.title } : {};
+  if (!hasLocale(lang)) return {};
+  return pageMeta(lang, "/trabalhos", {
+    title: getDictionary(lang).pages.work.title,
+    description:
+      lang === "pt"
+        ? "Trabalhos de Pedro Henrique: direção visual, audiovisual, sites e comunicação industrial, das peças no feed às ambientações na usina."
+        : "Work by Pedro Henrique: visual direction, film, websites and industrial communication, from feed posts to panels on the plant floor.",
+  });
 }
 
 function SectionHead({ label, title }: { label: string; title: string }) {

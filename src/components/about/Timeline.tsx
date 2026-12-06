@@ -128,7 +128,7 @@ export default function Timeline() {
                   className={cn(
                     "absolute bottom-5 whitespace-nowrap font-display text-sm transition-colors duration-300 lg:text-base",
                     edge === "left" ? "left-1/2" : edge === "right" ? "right-1/2" : "left-1/2 -translate-x-1/2",
-                    isActive ? "text-branco" : "text-branco/45 group-hover/marker:text-branco",
+                    isActive ? "text-branco" : "text-branco/60 group-hover/marker:text-branco",
                   )}
                 >
                   {m.date}

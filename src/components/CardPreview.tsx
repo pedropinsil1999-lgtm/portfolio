@@ -1,10 +1,12 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import ReelPreview from "@/components/ReelPreview";
 
 export type Preview =
   | { kind: "art"; images: string[]; /** object-position per image (photos framed off-centre) */ positions?: string[] }
   | { kind: "site"; images: string[] }
-  | { kind: "reel"; label: string };
+  | { kind: "reel"; label: string }
+  | { kind: "video"; src: string; poster: string; label: string };
 
 // Resting and hovered poses for up to three layered thumbnails.
 const fan = [
@@ -26,6 +28,7 @@ const move = "transition-[translate,rotate,scale,opacity] duration-700 ease-[var
  * Reacts to hovering the preview itself (`group/preview`), not the whole card.
  */
 export default function CardPreview({ preview }: { preview: Preview }) {
+  if (preview.kind === "video") return <ReelPreview src={preview.src} poster={preview.poster} label={preview.label} />;
   if (preview.kind === "reel") {
     return (
       <div className="group/preview relative aspect-video w-[min(62vw,34rem,170cqh)] overflow-hidden rounded-[1.25rem] border border-branco/15 bg-preto/50">

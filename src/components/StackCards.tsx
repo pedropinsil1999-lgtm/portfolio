@@ -18,6 +18,7 @@ import {
 export type StackCard = {
   index: string;
   title: [string, string];
+  spoken?: string;
   text: string;
   tags: string[];
   tone: "grafite" | "branco";
@@ -106,7 +107,7 @@ export default function StackCards({ cards }: { cards: StackCard[] }) {
             )}
             {/* Phones: index over a left-aligned line; desktop: side by side. */}
             <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-6">
-              <span className="label text-base text-vermelho">{card.index}</span>
+              <span className="label text-base text-vermelho-claro">{card.index}</span>
               <p className="max-w-[30ch] text-sm leading-snug opacity-70 md:max-w-xs md:text-right md:text-base md:leading-relaxed">
                 {card.text}
               </p>
@@ -134,7 +135,10 @@ export default function StackCards({ cards }: { cards: StackCard[] }) {
                 takes the whole right half of the card beside them. */}
             <div className="flex flex-col gap-5 md:gap-6 xl:mt-auto xl:max-w-[52%]">
               <div className="min-w-0">
-                <h3 className="font-display text-[clamp(1.9rem,8.6vw,6.5rem)] leading-[0.95] xl:text-[clamp(2.5rem,5.4vw,6rem)]">
+                <h3
+                  aria-label={card.spoken ?? card.title.join(" ")}
+                  className="font-display text-[clamp(1.9rem,8.6vw,6.5rem)] leading-[0.95] xl:text-[clamp(2.5rem,5.4vw,6rem)]"
+                >
                   <span data-title-top className="block">
                     {card.title[0]}
                   </span>

@@ -81,16 +81,18 @@ export default function ProofStack({ items }: { items: Art[] }) {
 
   // Initial pile, entrance and mouse depth.
   useGSAP(
-    () => {
+    (_, contextSafe) => {
       const prints = gsap.utils.toArray<HTMLElement>("[data-proof]");
       gsap.set(prints, { transformOrigin: "50% 50%" });
       settle(orderRef.current, 0);
       if (prefersReducedMotion()) return;
 
       const inners = prints.map((el) => el.firstElementChild as HTMLElement);
-      gsap.set(inners, { yPercent: 30, autoAlpha: 0 });
-      const offIntro = whenIntroDone(() =>
-        gsap.to(inners, { yPercent: 0, autoAlpha: 1, duration: 1.2, ease: "expo.out", stagger: 0.07, delay: 0.25 }),
+      // Never hidden ahead of time: the intro covers the pile until it clears.
+      const offIntro = whenIntroDone(
+        contextSafe(() => {
+          gsap.from(inners, { yPercent: 30, autoAlpha: 0, duration: 1.2, ease: "expo.out", stagger: 0.07, delay: 0.25 });
+        }),
       );
 
       const layers = inners.map((el) => ({
@@ -166,7 +168,7 @@ export default function ProofStack({ items }: { items: Art[] }) {
         <p key={`${top.slug}-t`} className="caption-in mt-2 font-display text-2xl leading-tight text-branco md:text-3xl">
           {top.title}
         </p>
-        <p className="label mt-5 hidden text-[0.95rem] text-branco/40 md:block">{t.work.shuffleHint}</p>
+        <p className="label mt-5 hidden text-[0.95rem] text-branco/60 md:block">{t.work.shuffleHint}</p>
       </div>
 
       {/* The pile */}
@@ -175,7 +177,7 @@ export default function ProofStack({ items }: { items: Art[] }) {
         onClick={onClick}
         aria-label={`${t.work.shuffle}: ${top.title}`}
         data-cursor={t.work.shuffle}
-        className="absolute left-1/2 top-[38%] aspect-[4/5] w-[min(50vw,15rem)] -translate-x-1/2 -translate-y-1/2 outline-none md:left-[64%] md:top-1/2 md:w-[min(26vw,19rem,30svh)] xl:left-[58%] xl:w-[min(22vw,24rem,31svh)]"
+        className="absolute left-1/2 top-[38%] aspect-[4/5] w-[min(50vw,15rem)] -translate-x-1/2 -translate-y-1/2 md:left-[64%] md:top-1/2 md:w-[min(26vw,19rem,30svh)] xl:left-[58%] xl:w-[min(22vw,24rem,31svh)]"
       >
         {items.map((art, i) => (
           <div key={art.slug} data-proof className="absolute inset-0 will-change-transform">

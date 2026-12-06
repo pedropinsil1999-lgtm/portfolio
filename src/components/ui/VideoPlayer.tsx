@@ -2,6 +2,12 @@
 
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/i18n/I18nProvider";
+
+const LABELS = {
+  pt: { play: "Reproduzir", pause: "Pausar", mute: "Tirar o som", unmute: "Ligar o som", full: "Tela cheia", progress: "Posição do vídeo", of: "de" },
+  en: { play: "Play", pause: "Pause", mute: "Mute", unmute: "Unmute", full: "Fullscreen", progress: "Video position", of: "of" },
+} as const;
 
 const PLAYING = "site-video:play";
 const time = (s: number) => {
@@ -40,6 +46,8 @@ export default function VideoPlayer({
   const [duration, setDuration] = useState(0);
   const [idle, setIdle] = useState(false);
   const idleTimer = useRef(0);
+  const { lang } = useI18n();
+  const L = LABELS[lang];
 
   // Progress bar follows playback every frame, without re-rendering.
   useEffect(() => {
@@ -107,7 +115,7 @@ export default function VideoPlayer({
   };
 
   const showBar = started && (!playing || !idle);
-  const icon = "press flex h-9 w-9 items-center justify-center rounded-full text-branco/85 transition-colors hover:bg-branco/15 hover:text-branco";
+  const icon = "press flex h-11 w-11 items-center md:h-9 md:w-9 justify-center rounded-full text-branco/85 transition-colors hover:bg-branco/15 hover:text-branco";
 
   return (
     <div
@@ -137,7 +145,7 @@ export default function VideoPlayer({
       <button
         type="button"
         onClick={toggle}
-        aria-label={`Play: ${title}`}
+        aria-label={`${L.play}: ${title}`}
         data-cursor="Play"
         className={cn(
           "absolute inset-0 flex items-center justify-center transition-opacity duration-500",
@@ -158,11 +166,22 @@ export default function VideoPlayer({
       >
         <div
           role="slider"
-          aria-label="Progress"
+          aria-label={L.progress}
           aria-valuemin={0}
           aria-valuemax={Math.round(duration)}
           aria-valuenow={Math.round(now)}
-          tabIndex={-1}
+          aria-valuetext={`${time(now)} ${L.of} ${time(duration)}`}
+          tabIndex={started ? 0 : -1}
+          onKeyDown={(e) => {
+            const v = video.current;
+            if (!v || !v.duration) return;
+            const step = { ArrowLeft: -5, ArrowRight: 5, ArrowDown: -5, ArrowUp: 5 }[e.key as string];
+            if (step === undefined && e.key !== "Home" && e.key !== "End") return;
+            e.preventDefault();
+            v.currentTime = e.key === "Home" ? 0 : e.key === "End" ? v.duration - 0.1 : Math.min(v.duration, Math.max(0, v.currentTime + step!));
+            setNow(v.currentTime);
+            if (fill.current) fill.current.style.transform = `scaleX(${v.currentTime / v.duration})`;
+          }}
           className="group/bar relative -my-2 flex h-5 cursor-pointer items-center"
           onPointerDown={(e) => {
             e.currentTarget.setPointerCapture(e.pointerId);
@@ -175,7 +194,7 @@ export default function VideoPlayer({
           </span>
         </div>
         <div className="mt-2 flex items-center gap-1">
-          <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Play"} className={icon}>
+          <button type="button" onClick={toggle} aria-label={playing ? L.pause : L.play} className={icon}>
             {playing ? (
               <span className="flex gap-[3px]">
                 <span className="h-3 w-[3px] rounded-full bg-current" />
@@ -186,18 +205,18 @@ export default function VideoPlayer({
             )}
           </button>
           <span className="label ml-1 text-[0.8rem] tabular-nums text-branco/75">
-            {time(now)} <span className="text-branco/40">/ {time(duration)}</span>
+            {time(now)} <span className="text-branco/60">/ {time(duration)}</span>
           </span>
           <span className="flex-1" />
           {!silent && (
-            <button type="button" onClick={() => setMuted((m) => !m)} aria-label={muted ? "Unmute" : "Mute"} className={icon}>
+            <button type="button" onClick={() => setMuted((m) => !m)} aria-label={muted ? L.unmute : L.mute} className={icon}>
               <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none" />
                 {muted ? <path d="M16 9.5l5 5M21 9.5l-5 5" /> : <path d="M16 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" />}
               </svg>
             </button>
           )}
-          <button type="button" onClick={fullscreen} aria-label="Fullscreen" className={icon}>
+          <button type="button" onClick={fullscreen} aria-label={L.full} className={icon}>
             <svg viewBox="0 0 24 24" className="h-[17px] w-[17px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
               <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
             </svg>

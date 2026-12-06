@@ -175,10 +175,10 @@ export default function HeroBadge() {
       aria-hidden="true"
       // A square stage hung from the top of the hero, three badges wide so the
       // swing never reaches its edges; the straps leave through its top. It
-      // sits in front of the name, with its centre at 66% (phones) or 80% of
+      // sits in front of the name, with its centre at 70% (phones) or 84% of
       // the width; on wide, short screens it shrinks so the badge stays above
       // the fold.
-      className="pointer-events-none absolute right-[-38vw] top-0 z-20 aspect-square w-[144vw] md:right-[calc(20vw-clamp(15rem,min(30vw,54svh),30rem))] md:w-[clamp(30rem,min(60vw,108svh),60rem)]"
+      className="pointer-events-none absolute right-[-42vw] top-0 z-20 aspect-square w-[144vw] md:right-[calc(16vw-clamp(15rem,min(30vw,54svh),30rem))] md:w-[clamp(30rem,min(60vw,108svh),60rem)]"
     >
       <div data-badge-fade className="absolute inset-0 will-change-transform">
         <div data-badge className="absolute inset-0">

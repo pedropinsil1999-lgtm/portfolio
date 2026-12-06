@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  /* Palette (test): deep navy base, ice-white type, steel blue as the signal
-     for details. Token names kept from the previous black/white/red palette
-     (#000000 / #141414 / #ffffff / #ed3237) so swapping back is one edit. */
+  /* Palette: deep navy base, ice-white type, orange only in small details.
+     Token names kept from the first black/white/red palette. */
   --preto: #042a41;
   --grafite: #004671; /* surfaces (cards, frames) so they lift off the base */
   --branco: #eaffff;
   --vermelho: #ff6331; /* accent, only in details: the orange of the Instagram carousel */
+  --vermelho-claro: #ff9470; /* the same orange for small text on the lighter navy surfaces (AA) */
   --azul-claro: #c2e8ff; /* hairlines and textures (strokes, grid, dots) */
   --azul-medio: #365c73;
   --ease-cine: cubic-bezier(0.76, 0, 0.24, 1);
@@ -23,6 +23,7 @@
   --color-grafite: var(--grafite);
   --color-branco: var(--branco);
   --color-vermelho: var(--vermelho);
+  --color-vermelho-claro: var(--vermelho-claro);
   --color-fg: var(--page-fg);
   --font-display: var(--font-dela-gothic);
   --font-sans: var(--font-dosis);
@@ -35,6 +36,17 @@
 html,
 body {
   background: var(--page-bg);
+}
+/* Browser surfaces in the palette: a dark scrollbar on Windows, an orange
+   caret, and one keyboard focus ring for everything. */
+html {
+  color-scheme: dark;
+  scrollbar-color: var(--azul-medio) var(--preto);
+  caret-color: var(--vermelho);
+}
+:focus-visible {
+  outline: 2px solid var(--vermelho);
+  outline-offset: 3px;
 }
 body {
   color: var(--branco);
@@ -336,5 +348,17 @@ html.viewer-open .site-header {
   .press:hover {
     translate: none;
     scale: none;
+  }
+}
+
+/* Loops and entrances that are not driven by GSAP stay still for people who
+   asked for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .now-pulse::after,
+  .reel-progress,
+  .caption-in,
+  .viewer,
+  .viewer-image {
+    animation: none;
   }
 }

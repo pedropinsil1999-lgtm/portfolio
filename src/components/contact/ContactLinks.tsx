@@ -29,17 +29,22 @@ export default function ContactLinks() {
     { label: t.contact.cv, meta: t.contact.cvMeta, href: CV[lang].href, download: CV[lang].file },
   ];
 
+  // The rows rise into place once the intro clears. They are never hidden
+  // ahead of time: the intro covers them until then, so if the entrance is
+  // ever skipped the links are simply there (they are the point of the page).
   useGSAP(
-    () => {
+    (_, contextSafe) => {
       if (prefersReducedMotion()) return;
-      gsap.set("[data-contact-row]", { yPercent: 110 });
-      return whenIntroDone(() =>
-        gsap.to("[data-contact-row]", {
-          yPercent: 0,
-          duration: 1.1,
-          ease: "expo.out",
-          stagger: 0.08,
-          delay: 0.3,
+      return whenIntroDone(
+        contextSafe(() => {
+          gsap.from("[data-contact-row]", {
+            yPercent: 110,
+            duration: 1.1,
+            ease: "expo.out",
+            stagger: 0.08,
+            delay: 0.15,
+            clearProps: "transform",
+          });
         }),
       );
     },

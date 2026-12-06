@@ -25,7 +25,7 @@ export default function PageHero({
 }) {
   const root = useRef<HTMLElement>(null);
   const { t } = useI18n();
-  const { index, title, note } = t.pages[page];
+  const { title, note } = t.pages[page];
   useHeroReveal(root);
 
   return (
@@ -45,11 +45,6 @@ export default function PageHero({
       )}
       <div className="relative flex min-h-[38svh] flex-1 items-center">{children}</div>
 
-      <div className="overflow-hidden">
-        <p data-reveal className="mb-6 label text-[0.95rem] text-branco/60">
-          {index}
-        </p>
-      </div>
       <div className="overflow-hidden">
         <h1
           data-reveal

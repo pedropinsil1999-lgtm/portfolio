@@ -143,12 +143,18 @@ export default function HomeHero() {
 
         {/* On phones the kicker leads, above the portrait. */}
         <div className="-order-1 mb-6 overflow-hidden md:order-none md:mb-0">
-          <p data-reveal className="label max-w-[52%] text-[0.95rem] text-branco/60 md:max-w-none">
-            {t.hero.kicker}
+          {/* Phones: role over place, no separator; wider screens: one line. */}
+          <p data-reveal className="label max-w-[40%] text-[0.95rem] text-branco/60 md:max-w-none">
+            {t.hero.kicker.split(" | ").map((part, i) => (
+              <span key={part} className="block md:inline">
+                {i > 0 && <span className="hidden md:inline">{" | "}</span>}
+                {part}
+              </span>
+            ))}
           </p>
         </div>
 
-        <h1 className="relative z-10 mt-6 font-display text-[clamp(3.5rem,19vw,15rem)] leading-[0.88] text-branco md:text-[clamp(3.5rem,15vw,15rem)]">
+        <h1 aria-label="Pedro Henrique" className="relative z-10 mt-6 font-display text-[clamp(3.5rem,19vw,15rem)] leading-[0.88] text-branco md:text-[clamp(3.5rem,15vw,15rem)]">
           <span className="block pb-[0.08em]">
             <span data-name-top className="block">
               Pedro
@@ -158,7 +164,7 @@ export default function HomeHero() {
           <span
             data-name-script
             style={scriptRevealStyle}
-            className={`relative z-10 -mx-[0.25em] -mb-[0.2em] -mt-[0.5em] inline-block whitespace-nowrap px-[0.33em] pb-[0.3em] pl-[0.45em] pt-[0.3em] font-script text-[1.22em] font-normal md:text-[1.45em] leading-[0.9] tracking-normal ${scriptGlow}`}
+            className={`relative z-10 -mx-[0.25em] -mb-[0.2em] -mt-[0.5em] inline-block whitespace-nowrap px-[0.33em] pb-[0.3em] pl-[0.45em] pt-[0.3em] font-script text-[1.22em] font-normal md:text-[1.25em] leading-[0.9] tracking-normal ${scriptGlow}`}
           >
             Henrique
           </span>

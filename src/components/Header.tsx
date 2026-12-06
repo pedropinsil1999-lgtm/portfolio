@@ -103,7 +103,7 @@ export default function Header() {
                   <Link
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    className={`relative transition-opacity hover:opacity-100 ${active ? "opacity-100" : "opacity-55"}`}
+                    className={`relative transition-opacity hover:opacity-100 ${active ? "opacity-100" : "opacity-70"}`}
                   >
                     {link.label}
                     {active && (
