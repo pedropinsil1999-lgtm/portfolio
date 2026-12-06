@@ -56,6 +56,14 @@ export type Dictionary = {
     now: string;
     nowText: string;
     milestones: { date: string; text: string }[];
+    /** First person, one paragraph per entry. */
+    bio: string[];
+    photoAlt: string;
+    photoCaption: string;
+    availability: { title: string; lines: string[] };
+    process: { title: string; steps: { name: string; text: string }[] };
+    /** Empty until filled in: the section shows only in development. */
+    tools: { title: string; items: string[]; placeholder: string };
   };
   contact: {
     whatsapp: string;
@@ -69,9 +77,9 @@ export type Dictionary = {
 
 const pt: Dictionary = {
   meta: {
-    title: "Pedro Henrique | Designer de Comunicação",
+    title: "Pedro Henrique | Designer e Audiovisual",
     description:
-      "Portfólio de Pedro Henrique, designer de comunicação em Resende, RJ. Direção visual, audiovisual e sites de conversão.",
+      "Portfólio de Pedro Henrique, designer e audiovisual em Resende, RJ. Identidade, motion, vídeo e sites, com a prática de quem trabalha dentro de uma grande empresa.",
   },
   nav: {
     home: "Início",
@@ -84,15 +92,15 @@ const pt: Dictionary = {
     label: "Pedro Henrique | Portfólio",
   },
   hero: {
-    kicker: "Designer de Comunicação | Resende, RJ",
-    tagline: "Direção visual, audiovisual e sites que levam à próxima ação.",
+    kicker: "Designer e Audiovisual | Resende, RJ",
+    tagline: "Design, motion e sites. Com o rigor de quem aprendeu a entregar dentro de uma usina.",
     scroll: "Rolar ↓\uFE0E",
     hello: "Oi! Prazer :)",
     badge: {
       label: "Portfólio 2026",
-      role: "Designer de Comunicação",
+      role: "Designer e Audiovisual",
       place: "Resende, RJ",
-      skills: ["Direção visual", "Audiovisual", "Sites"],
+      skills: ["Design", "Audiovisual", "Sites"],
     },
   },
   cv: {
@@ -107,9 +115,9 @@ const pt: Dictionary = {
     },
   },
   statement: {
-    label: "Sobre o trabalho",
-    text: "Cada peça tem um trabalho a fazer: ser vista, ser entendida e levar ao",
-    highlight: "próximo passo.",
+    label: "Como eu penso",
+    text: "Bonito é consequência. Antes, a peça precisa",
+    highlight: "funcionar.",
   },
   services: {
     label: "O que eu faço",
@@ -119,27 +127,27 @@ const pt: Dictionary = {
       {
         index: "01",
         title: ["Direção", "Visual"],
-        text: "Campanhas e sistemas visuais com uma ideia clara no centro.",
+        text: "Identidade, campanha e peça avulsa, sempre com uma ideia clara no centro.",
         tags: ["Direção de arte", "Key visual", "Identidade", "Campanha"],
       },
       {
         index: "02",
         title: ["Áudio", "visual"],
         spoken: "Audiovisual",
-        text: "Roteiro, captação e edição com ritmo do primeiro ao último segundo.",
-        tags: ["Roteiro", "Captação", "Edição", "Motion"],
+        text: "Motion, roteiro e edição com ritmo do primeiro ao último segundo.",
+        tags: ["Motion", "Roteiro", "Captação", "Edição"],
       },
       {
         index: "03",
-        title: ["Sites de", "Conversão"],
-        text: "Páginas que conduzem o visitante até a próxima ação.",
-        tags: ["Landing pages", "UI", "Arquitetura de página", "Copy"],
+        title: ["Sites", ""],
+        text: "Sites e landing pages pensados para quem chega com pressa.",
+        tags: ["Landing pages", "UI", "Estrutura de página", "Copy"],
       },
       {
         index: "04",
-        title: ["Comunicação", "Industrial"],
-        text: "Endomarketing na ArcelorMittal: campanhas internas feitas para serem entendidas por todos.",
-        tags: ["Endomarketing", "Campanhas internas", "Comunicação interna"],
+        title: ["Ambientação", "Corporativa"],
+        text: "Painéis e murais na parede da ArcelorMittal: marca, aprovação e prazo de empresa grande.",
+        tags: ["Grandes formatos", "Manual de marca", "Aprovação", "Produção"],
       },
     ],
   },
@@ -157,8 +165,8 @@ const pt: Dictionary = {
     videosLabel: "Audiovisual",
     videosTitle: "Histórias com ritmo do começo ao fim.",
     videoSoon: "Em breve",
-    sitesLabel: "Sites de conversão",
-    sitesTitle: "Páginas com um caminho só.",
+    sitesLabel: "Sites",
+    sitesTitle: "Feitos para quem chega com pressa.",
     view: "Ver",
     openSite: "Abrir site ↗\uFE0E",
     shuffle: "Embaralhar",
@@ -168,11 +176,11 @@ const pt: Dictionary = {
   pages: {
     work: {
       title: "Trabalhos",
-      note: "Direção visual e sites de conversão. Uma seleção do que faço quando a ideia precisa chegar inteira.",
+      note: "Design, audiovisual e sites. Uma seleção do que faço quando a ideia precisa chegar inteira.",
     },
     about: {
       title: "Sobre",
-      note: "Designer de comunicação em Resende, RJ. Da comunicação corporativa à direção visual, ao vídeo e à web.",
+      note: "Designer e audiovisual em Resende, RJ. Do briefing à entrega, no feed, na tela e na parede.",
     },
     contact: {
       title: "Contato",
@@ -191,6 +199,28 @@ const pt: Dictionary = {
       { date: "Mai 2025", text: "Início do estágio de comunicação na ArcelorMittal." },
       { date: "Dez 2028", text: "Formatura em Comunicação Social." },
     ],
+    bio: [
+      "Sou o Pedro, designer e audiovisual de Resende, no Sul Fluminense. Faço identidade, peças para redes, motion e sites, e começo todo projeto pelo mesmo lugar: entender o que a peça precisa fazer antes de abrir qualquer programa.",
+      "Desde 2025 estou na ArcelorMittal, dentro de uma usina, onde aprendi como funciona uma empresa grande: briefing, rodada de aprovação, prazo e marca seguidos à risca. Fora dela, fiz o site e os vídeos do Papo Dom e peças para marcas e criadores.",
+      "Agora quero levar isso para estúdios, agências e marcas que gostam de ideia bem resolvida.",
+    ],
+    photoAlt: "Pedro Henrique acenando, de boné e camiseta clara",
+    photoCaption: "esse sou eu",
+    availability: {
+      title: "Disponível",
+      lines: ["Estágio na ArcelorMittal até maio de 2027.", "Aberto a vagas júnior a partir de agora."],
+    },
+    process: {
+      title: "Toda peça minha passa por cinco etapas.",
+      steps: [
+        { name: "Entender", text: "O que essa peça precisa fazer, para quem e onde." },
+        { name: "Ideia", text: "Uma frase que explica a peça inteira." },
+        { name: "Forma", text: "Cor, tipo e imagem a serviço da ideia." },
+        { name: "Movimento", text: "Quando a peça parada não basta, ela se mexe." },
+        { name: "No lugar", text: "Testo no feed, no celular e na parede." },
+      ],
+    },
+    tools: { title: "Ferramentas", items: [], placeholder: "Lista de ferramentas a preencher" },
   },
   contact: {
     whatsapp: "WhatsApp",
@@ -204,9 +234,9 @@ const pt: Dictionary = {
 
 const en: Dictionary = {
   meta: {
-    title: "Pedro Henrique | Communication Designer",
+    title: "Pedro Henrique | Designer & Video",
     description:
-      "Portfolio of Pedro Henrique, communication designer based in Resende, Brazil. Visual direction, film and conversion-focused websites.",
+      "Portfolio of Pedro Henrique, designer and video maker in Resende, Brazil. Identity, motion, video and websites, with the discipline of someone who works inside a large company.",
   },
   nav: {
     home: "Home",
@@ -219,15 +249,15 @@ const en: Dictionary = {
     label: "Pedro Henrique | Portfolio",
   },
   hero: {
-    kicker: "Communication Designer | Resende, Brazil",
-    tagline: "Visual direction, film and websites that lead to the next step.",
+    kicker: "Designer & Video | Resende, Brazil",
+    tagline: "Design, motion and websites. With the discipline of someone who learned to deliver inside a steel plant.",
     scroll: "Scroll ↓\uFE0E",
     hello: "Hi! Nice to meet you :)",
     badge: {
       label: "Portfolio 2026",
-      role: "Communication Designer",
+      role: "Designer & Video",
       place: "Resende, Brazil",
-      skills: ["Visual direction", "Film", "Websites"],
+      skills: ["Design", "Video", "Websites"],
     },
   },
   cv: {
@@ -242,9 +272,9 @@ const en: Dictionary = {
     },
   },
   statement: {
-    label: "About the work",
-    text: "Every piece has a job to do: be seen, be understood and lead to the",
-    highlight: "next step.",
+    label: "How I think",
+    text: "Pretty is a consequence. First, the piece has to",
+    highlight: "work.",
   },
   services: {
     label: "What I do",
@@ -254,26 +284,26 @@ const en: Dictionary = {
       {
         index: "01",
         title: ["Visual", "Direction"],
-        text: "Campaigns and visual systems built around one clear idea.",
+        text: "Identity, campaigns and one-off pieces, always built around one clear idea.",
         tags: ["Art direction", "Key visual", "Identity", "Campaign"],
       },
       {
         index: "02",
         title: ["Film &", "Video"],
-        text: "Script, shoot and edit, with rhythm from the first second to the last.",
-        tags: ["Scriptwriting", "Filming", "Editing", "Motion"],
+        text: "Motion, script and edit, with rhythm from the first second to the last.",
+        tags: ["Motion", "Scriptwriting", "Filming", "Editing"],
       },
       {
         index: "03",
-        title: ["Conversion", "Websites"],
-        text: "Pages that guide the visitor to the next step.",
-        tags: ["Landing pages", "UI", "Page architecture", "Copy"],
+        title: ["Websites", ""],
+        text: "Websites and landing pages made for people in a hurry.",
+        tags: ["Landing pages", "UI", "Page structure", "Copy"],
       },
       {
         index: "04",
-        title: ["Industrial", "Comms"],
-        text: "Internal communications at ArcelorMittal: campaigns made to be understood by everyone.",
-        tags: ["Internal marketing", "Internal campaigns", "Corporate comms"],
+        title: ["Corporate", "Spaces"],
+        text: "Panels and murals on ArcelorMittal's walls: big-company brand, approvals and deadlines.",
+        tags: ["Large formats", "Brand guidelines", "Approvals", "Production"],
       },
     ],
   },
@@ -291,8 +321,8 @@ const en: Dictionary = {
     videosLabel: "Audiovisual",
     videosTitle: "Stories with rhythm from start to finish.",
     videoSoon: "Coming soon",
-    sitesLabel: "Conversion websites",
-    sitesTitle: "Pages with a single path.",
+    sitesLabel: "Websites",
+    sitesTitle: "Made for people in a hurry.",
     view: "View",
     openSite: "Open site ↗\uFE0E",
     shuffle: "Shuffle",
@@ -302,11 +332,11 @@ const en: Dictionary = {
   pages: {
     work: {
       title: "Work",
-      note: "Visual direction and conversion websites. A selection of what I do when an idea needs to land whole.",
+      note: "Design, video and websites. A selection of what I do when an idea needs to land whole.",
     },
     about: {
       title: "About",
-      note: "Communication designer in Resende, Brazil. From corporate communications to visual direction, film and the web.",
+      note: "Designer and video maker in Resende, Brazil. From brief to delivery, on the feed, on screen and on the wall.",
     },
     contact: {
       title: "Contact",
@@ -325,6 +355,28 @@ const en: Dictionary = {
       { date: "May 2025", text: "Communications internship begins at ArcelorMittal." },
       { date: "Dec 2028", text: "Graduation in Social Communication." },
     ],
+    bio: [
+      "I'm Pedro, a designer and video maker from Resende, in the south of Rio de Janeiro state. I make identities, social pieces, motion and websites, and every project starts in the same place: understanding what the piece has to do before opening any software.",
+      "Since 2025 I've been at ArcelorMittal, inside a steel plant, where I learned how a large company works: briefs, approval rounds, deadlines and brand guidelines followed to the letter. Outside it, I made the website and videos for Papo Dom, plus pieces for brands and creators.",
+      "Now I want to bring that to studios, agencies and brands that care about a well-solved idea.",
+    ],
+    photoAlt: "Pedro Henrique waving, in a cap and a light T-shirt",
+    photoCaption: "that's me",
+    availability: {
+      title: "Available",
+      lines: ["Internship at ArcelorMittal until May 2027.", "Open to junior roles starting now."],
+    },
+    process: {
+      title: "Every piece I make goes through five steps.",
+      steps: [
+        { name: "Understand", text: "What this piece has to do, for whom and where." },
+        { name: "Idea", text: "One sentence that explains the whole piece." },
+        { name: "Form", text: "Colour, type and image serving the idea." },
+        { name: "Motion", text: "When a still piece isn't enough, it moves." },
+        { name: "In place", text: "I test it on the feed, on a phone and on the wall." },
+      ],
+    },
+    tools: { title: "Tools", items: [], placeholder: "Tool list to be filled in" },
   },
   contact: {
     whatsapp: "WhatsApp",

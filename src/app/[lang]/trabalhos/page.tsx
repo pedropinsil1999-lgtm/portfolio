@@ -31,13 +31,12 @@ export async function generateMetadata({
   });
 }
 
+/** The section is named by its heading; the line under it says what it is about. */
 function SectionHead({ label, title }: { label: string; title: string }) {
   return (
     <div className="mb-12 md:mb-16">
-      <p className="label text-[0.95rem] text-fg/50">{label}</p>
-      <h2 className="mt-6 max-w-[16ch] font-display text-[clamp(2rem,5vw,4.5rem)] leading-[1.02] text-fg">
-        {title}
-      </h2>
+      <h2 className="max-w-[16ch] font-display text-[clamp(2rem,5vw,4.5rem)] leading-[1.02] text-fg">{label}</h2>
+      <p className="mt-4 max-w-md text-lg leading-snug text-fg/70 md:text-2xl">{title}</p>
     </div>
   );
 }

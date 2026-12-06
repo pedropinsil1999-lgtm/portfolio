@@ -55,7 +55,8 @@ export default function StackCards({ cards }: { cards: StackCard[] }) {
         // The script word under the title is written in as the card arrives,
         // and the word above dims so only the script stays lit.
         const script = wrapper.querySelector("[data-script]");
-        gsap
+        // A one-word title ("Sites") has no script word and stays lit.
+        if (script) gsap
           .timeline({
             scrollTrigger: { trigger: wrapper, start: "top 65%", end: "top 20%", scrub: true },
             onUpdate() {
@@ -136,13 +137,14 @@ export default function StackCards({ cards }: { cards: StackCard[] }) {
             <div className="flex flex-col gap-5 md:gap-6 xl:mt-auto xl:max-w-[52%]">
               <div className="min-w-0">
                 <h3
-                  aria-label={card.spoken ?? card.title.join(" ")}
+                  aria-label={card.spoken ?? card.title.filter(Boolean).join(" ")}
                   className="font-display text-[clamp(1.9rem,8.6vw,6.5rem)] leading-[0.95] xl:text-[clamp(2.5rem,5.4vw,6rem)]"
                 >
-                  <span data-title-top className="block">
+                  <span data-title-top={card.title[1] ? "" : undefined} className="block">
                     {card.title[0]}
                   </span>
                   {/* Second word in script, bigger, tucked up over the bottom of the first. */}
+                  {card.title[1] && (
                   <span
                     data-script
                     style={scriptRevealStyle}
@@ -150,6 +152,7 @@ export default function StackCards({ cards }: { cards: StackCard[] }) {
                   >
                     {card.title[1]}
                   </span>
+                  )}
                 </h3>
                 <ul className="mt-5 flex flex-wrap gap-1.5 md:mt-8 md:gap-2">
                   {card.tags.map((tag) => (

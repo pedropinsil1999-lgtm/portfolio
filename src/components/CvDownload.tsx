@@ -20,14 +20,14 @@ const versions: Record<
     href: "/cv/curriculo-pedro-henrique-pt.pdf",
     file: "Curriculo - Pedro Henrique Pinheiro Silva.pdf",
     size: "22 KB",
-    title: "Designer e Comunicador",
+    title: "Designer e Audiovisual",
     sections: ["Experiência", "Formação", "Habilidades"],
   },
   en: {
     href: "/cv/resume-pedro-henrique-en.pdf",
     file: "Resume - Pedro Henrique Pinheiro Silva.pdf",
     size: "21 KB",
-    title: "Designer & Communicator",
+    title: "Designer & Video",
     sections: ["Experience", "Education", "Skills"],
   },
 };
@@ -87,8 +87,7 @@ export default function CvDownload() {
       >
         <CardBackdrop seed={7} />
         <div>
-          <p className="label text-[0.95rem] text-branco/50">{t.cv.label}</p>
-          <h2 className="mt-6 max-w-[16ch] font-display text-[clamp(1.9rem,4.2vw,3.6rem)] leading-[1.02] text-branco">
+          <h2 className="max-w-[16ch] font-display text-[clamp(1.9rem,4.2vw,3.6rem)] leading-[1.02] text-branco">
             {t.cv.title}
           </h2>
 

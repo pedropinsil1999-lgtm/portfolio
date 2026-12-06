@@ -48,7 +48,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     "@type": "Person",
     name: "Pedro Henrique Pinheiro Silva",
     alternateName: "Pedro Henrique",
-    jobTitle: lang === "pt" ? "Designer de Comunicação" : "Communication Designer",
+    jobTitle: lang === "pt" ? "Designer e Audiovisual" : "Designer & Video",
     url: `${SITE_URL}/${lang}`,
     image: `${SITE_URL}/hero/pedro-natural.webp`,
     address: { "@type": "PostalAddress", addressLocality: "Resende", addressRegion: "RJ", addressCountry: "BR" },
@@ -69,7 +69,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <FeaturedCase lang={lang} className="px-4 pt-16 md:px-12 md:pt-24" />
 
       <section data-theme="preto" className="px-6 py-24 md:px-12 md:py-36">
-        <p className="mb-10 label text-[0.95rem] text-fg/50">{t.statement.label}</p>
         <ScrollText
           text={t.statement.text}
           highlight={t.statement.highlight}
@@ -78,7 +77,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       <section data-theme="preto" className="px-4 pb-12 md:px-12 md:pb-16">
-        <h2 className="mb-10 px-2 label text-[0.95rem] font-normal text-fg/60 md:px-0">{t.services.label}</h2>
+        <h2 className="sr-only">{t.services.label}</h2>
         <StackCards cards={t.services.cards.map((card, i) => ({ ...card, tone: "grafite", ...extras[i] }))} />
       </section>
 

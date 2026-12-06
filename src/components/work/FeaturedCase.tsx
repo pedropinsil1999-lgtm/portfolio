@@ -23,8 +23,7 @@ export default function FeaturedCase({ lang, id, className }: { lang: Locale; id
           />
         </div>
         <div>
-          <p className="label text-[0.95rem] text-vermelho-claro">{papoDom.label[lang]}</p>
-          <h2 className="mt-4 font-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.92] text-fg">{papoDom.title}</h2>
+          <h2 className="font-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.92] text-fg">{papoDom.title}</h2>
           <p className="mt-3 font-script text-[clamp(1.6rem,3.4vw,2.8rem)] leading-none text-fg">{papoDom.subtitle[lang]}</p>
           <p className="mt-8 max-w-md text-base leading-relaxed text-fg/70 md:text-lg">{papoDom.lede[lang]}</p>
           <span className="mt-8 inline-flex items-center gap-2 rounded-full bg-branco px-6 py-3 label text-[0.95rem] text-preto transition-colors group-hover:bg-vermelho">

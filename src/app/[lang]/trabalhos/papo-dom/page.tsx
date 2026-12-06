@@ -27,8 +27,8 @@ function Head({ label, title, text }: { label: string; title: string; text?: str
   return (
     <div className="mb-12 grid gap-6 md:mb-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
       <div>
-        <p className="label text-[0.95rem] text-fg/50">{label}</p>
-        <h2 className="mt-6 max-w-[18ch] font-display text-[clamp(2rem,4.6vw,4rem)] leading-[1.02] text-fg">{title}</h2>
+        <h2 className="max-w-[18ch] font-display text-[clamp(2rem,4.6vw,4rem)] leading-[1.02] text-fg">{label}</h2>
+        <p className="mt-4 max-w-[30ch] text-lg leading-snug text-fg/85 md:text-2xl">{title}</p>
       </div>
       {text && <p className="max-w-md text-base leading-relaxed text-fg/70 md:text-lg">{text}</p>}
     </div>
@@ -52,7 +52,6 @@ export default async function PapoDomCase({ params }: PageProps<"/[lang]/trabalh
         </Link>
         <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
           <div>
-            <p className="label text-[0.95rem] text-vermelho">{c.label[lang]}</p>
             <h1 className="mt-4 font-display text-[clamp(3.25rem,11vw,9.5rem)] leading-[0.9] text-fg">{c.title}</h1>
             <p className="mt-4 font-script text-[clamp(2rem,5vw,4rem)] leading-none text-fg">{c.subtitle[lang]}</p>
             <p className="mt-10 max-w-xl text-lg leading-snug text-fg/80 md:text-xl">{c.lede[lang]}</p>

@@ -14,8 +14,7 @@ export default function CtaSection({ lang, t }: { lang: Locale; t: Dictionary })
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <Liquid />
       </div>
-      <p className="label text-[0.95rem] opacity-80">{t.cta.label}</p>
-      <h2 className="mt-6 max-w-[14ch] font-display text-[clamp(2.25rem,7vw,6.5rem)] leading-[0.95]">
+      <h2 className="max-w-[14ch] font-display text-[clamp(2.25rem,7vw,6.5rem)] leading-[0.95]">
         {t.cta.title}
       </h2>
       <Link
