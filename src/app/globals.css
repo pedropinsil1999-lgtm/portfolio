@@ -362,3 +362,25 @@ html.viewer-open .site-header {
     animation: none;
   }
 }
+
+/* Hero badge: hidden until it drops in (so the still never flashes at rest
+   before the drop); people who asked for less motion get it in place. The
+   cursor shows the card can be grabbed. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-badge],
+  [data-hello] {
+    visibility: hidden;
+  }
+}
+html.badge-grab:not(.has-custom-cursor),
+html.badge-grab:not(.has-custom-cursor) * {
+  cursor: grab !important;
+}
+html.badge-grabbing:not(.has-custom-cursor),
+html.badge-grabbing:not(.has-custom-cursor) * {
+  cursor: grabbing !important;
+}
+html.badge-grabbing,
+html.badge-grabbing * {
+  user-select: none !important;
+}

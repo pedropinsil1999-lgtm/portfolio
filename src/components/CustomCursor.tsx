@@ -41,6 +41,13 @@ export default function CustomCursor() {
 
     let last = { x: 0, y: 0 };
     const readTarget = (el: Element | null) => {
+      // Things drawn in WebGL (the hero badge) set their label on <html>.
+      const drawn = html.dataset.cursorLabel;
+      if (drawn) {
+        setInteractive(true);
+        setLabel(drawn);
+        return;
+      }
       const target = el?.closest?.("[data-cursor], a, button, [role='radio'], label");
       setInteractive(!!target);
       setLabel(target?.getAttribute("data-cursor") ?? null);
@@ -55,7 +62,10 @@ export default function CustomCursor() {
       readTarget(e.target as Element | null);
     };
     const onLeave = () => setVisible(false);
-    const onDown = () => setPressed(true);
+    const onDown = () => {
+      setPressed(true);
+      readTarget(document.elementFromPoint(last.x, last.y));
+    };
     // A click can change what sits under a still pointer (e.g. the CV sheets
     // swapping), so re-read the element there once the UI has updated.
     const onUp = () => {

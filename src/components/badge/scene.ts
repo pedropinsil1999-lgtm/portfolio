@@ -16,14 +16,17 @@ import {
   NeutralToneMapping,
   Path,
   PerspectiveCamera,
+  Plane,
   PlaneGeometry,
   PMREMGenerator,
+  Raycaster,
   RepeatWrapping,
   Scene,
   Shape,
   SphereGeometry,
   SRGBColorSpace,
   TorusGeometry,
+  Vector2,
   Vector3,
   WebGLRenderer,
   type Material,
@@ -31,11 +34,11 @@ import {
 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { gsap } from "@/lib/gsap";
-import { drawPrints, drawShadow, drawStrap, drawWear, PRINT_H, PRINT_RADIUS, PRINT_W, type BadgeCopy } from "./prints";
+import { drawPrints, drawShadow, drawStrap, PRINT_H, PRINT_RADIUS, PRINT_W, SLOT, type BadgeCopy } from "./prints";
 
 /*
- * World units: the acrylic plate is 1 wide (about 8.6 cm in real life).
- * The stage is a 3 x 3 square: the plate hangs in its lower middle with room
+ * World units: the card is 1 wide (about 9 cm in real life).
+ * The stage is a 3 x 3 square: the card hangs in its lower middle with room
  * on every side to swing, and the two straps run up out of the top edge.
  */
 export const STAGE = 3;
@@ -44,12 +47,15 @@ const FOV = 20;
 const CAM_Y = TOP - STAGE / 2;
 const CAM_Z = STAGE / 2 / Math.tan(((FOV / 2) * Math.PI) / 180);
 
+// The card is built from the print's own numbers (see prints.ts).
+const PX = 1 / PRINT_W;
 const PLATE_W = 1;
-const PLATE_H = 1.42;
-const DEPTH = 0.028; // plus the bevel on both faces: 4 mm acrylic
-const BEVEL = 0.006;
-const SLOT_Y = PLATE_H / 2 - 0.085;
-const SLOT_H = 0.026; // half height of the slot
+const PLATE_H = PRINT_H * PX;
+const DEPTH = 0.012; // laminated PVC, a touch thicker than life so the edge reads
+const BEVEL = 0.0025;
+const SLOT_Y = PLATE_H / 2 - SLOT.y * PX;
+const SLOT_H = SLOT.hh * PX; // half height of the slot
+const SLOT_W = (SLOT.hw - SLOT.hh) * PX; // half length of its straight run
 
 // Hardware, top to bottom: steel crimp on the strap ends, ring, swivel,
 // snap hook, plate.
@@ -88,6 +94,8 @@ export type BadgeScene = {
   canvas: HTMLCanvasElement;
   /** Drops the badge in on its strap. */
   enter(): void;
+  /** Shows it already at rest, with no drop (taking over from the still). */
+  rest(): void;
   /** 0 = front, 1 = turned round to the back. */
   setTurn(progress: number): void;
   /** Stops all work while the hero is off screen. */
@@ -101,72 +109,9 @@ export type BadgeScene = {
   dispose(): void;
 };
 
-/** Where the glint sits on the acrylic; moved as the badge turns. */
-const sweep = { value: -0.25 };
-
-/**
- * Acrylic: shows only what it reflects (alpha from the brightness), plus a
- * faint body. Scratches, dust and smudges show where the light catches them.
- */
-function acrylic(body: number, tint: Color, face: boolean, wear: Texture) {
-  const m = new MeshPhysicalMaterial({
-    color: 0x000000,
-    roughness: 0.015,
-    metalness: 0,
-    ior: 1.5,
-    specularIntensity: 1,
-    clearcoat: 0.6,
-    clearcoatRoughness: 0.0,
-    envMapIntensity: 1.5,
-    transparent: true,
-    depthWrite: false,
-  });
-  m.onBeforeCompile = (shader) => {
-    shader.uniforms.uBody = { value: body };
-    shader.uniforms.uTint = { value: tint };
-    shader.uniforms.uSweep = sweep;
-    shader.uniforms.uFace = { value: face ? 1 : 0 };
-    shader.uniforms.uWear = { value: wear };
-    shader.vertexShader = shader.vertexShader
-      .replace("void main() {", "varying vec3 vLocal;\nvoid main() {")
-      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvLocal = position;");
-    shader.fragmentShader = shader.fragmentShader
-      .replace(
-        "void main() {",
-        "uniform float uBody;\nuniform vec3 uTint;\nuniform float uSweep;\nuniform float uFace;\nuniform sampler2D uWear;\nvarying vec3 vLocal;\nvoid main() {",
-      )
-      .replace(
-        "#include <dithering_fragment>",
-        `#include <dithering_fragment>
-        vec3 refl = gl_FragColor.rgb;
-        // A flat face mirrors the same bit of the room across its whole
-        // area, so a softbox would wash the entire face white at once. On the
-        // faces the room's reflection is rolled off to a soft sheen; the
-        // bright, edged reflection comes from the band below instead.
-        refl = mix(refl, refl / (1.0 + refl * 7.0), uFace);
-        float lit = clamp(max(max(refl.r, refl.g), refl.b), 0.0, 1.0);
-        // A flat sheet mirrors one small patch of the room, so the window
-        // light it would catch is drawn on the face: a diagonal band with a
-        // clean edge and a thin second line, sliding as the badge turns.
-        float d = vLocal.x + vLocal.y * 0.45 - uSweep;
-        float band = smoothstep(-0.012, 0.012, d) * (1.0 - smoothstep(0.2, 0.75, d));
-        float glint = uFace * (band * 0.11 + exp(-pow((d + 0.11) / 0.022, 2.0)) * 0.07);
-        refl += glint;
-        vec4 wear = texture2D(uWear, vLocal.xy / vec2(${PLATE_W.toFixed(2)}, ${PLATE_H.toFixed(2)}) + 0.5);
-        // Wear shows faintly everywhere and clearly only where the band of
-        // light crosses it, like on real plastic.
-        refl += uFace * (wear.r * (0.008 + lit * 0.35 + glint * 1.6) + wear.g * (0.004 + lit * 0.12 + glint * 0.5));
-        float lum = clamp(max(max(refl.r, refl.g), refl.b), 0.0, 1.0);
-        float a = clamp(lum + uBody, 0.0, 1.0);
-        gl_FragColor = vec4(min((refl + uTint * uBody) / max(a, 1e-4), vec3(1.0)), a);`,
-      );
-  };
-  return m;
-}
-
 /**
  * What the shiny parts reflect: a dark studio around the page's navy with a
- * few softboxes, which flash across the acrylic and the steel as they turn.
+ * few softboxes, which slide across the laminate and the steel as they turn.
  */
 function studioScene() {
   const s = new Scene();
@@ -191,22 +136,19 @@ function studioScene() {
 
 function roundedRect(w: number, h: number, r: number) {
   const s = new Shape();
-  s.moveTo(-w / 2 + r, -h / 2);
-  s.lineTo(w / 2 - r, -h / 2);
-  s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
-  s.lineTo(w / 2, h / 2 - r);
-  s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2);
-  s.lineTo(-w / 2 + r, h / 2);
-  s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r);
-  s.lineTo(-w / 2, -h / 2 + r);
-  s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
+  const x = w / 2 - r, y = h / 2 - r;
+  s.moveTo(-x, -h / 2);
+  s.absarc(x, -y, r, -Math.PI / 2, 0, false);
+  s.absarc(x, y, r, 0, Math.PI / 2, false);
+  s.absarc(-x, y, r, Math.PI / 2, Math.PI, false);
+  s.absarc(-x, -y, r, Math.PI, Math.PI * 1.5, false);
   return s;
 }
 
-/** The plate: a rounded rectangle with a slot for the hook, beveled like cut acrylic. */
+/** The card: a rounded rectangle with the slot punched for the hook, edges softly rounded. */
 function plateGeometry() {
-  const s = roundedRect(PLATE_W - BEVEL * 2, PLATE_H - BEVEL * 2, 0.07);
-  const sw = 0.12, sh = SLOT_H + BEVEL; // half sizes of the slot
+  const s = roundedRect(PLATE_W - BEVEL * 2, PLATE_H - BEVEL * 2, PRINT_RADIUS * PX - BEVEL);
+  const sw = SLOT_W, sh = SLOT_H + BEVEL; // half sizes of the slot
   const slot = new Path();
   slot.moveTo(-sw, SLOT_Y - sh);
   slot.absarc(-sw, SLOT_Y, sh, -Math.PI / 2, Math.PI / 2, true);
@@ -219,8 +161,8 @@ function plateGeometry() {
     bevelEnabled: true,
     bevelThickness: BEVEL,
     bevelSize: BEVEL,
-    bevelSegments: 4,
-    curveSegments: 16,
+    bevelSegments: 3,
+    curveSegments: 14,
   });
   g.translate(0, 0, -DEPTH / 2);
   return g;
@@ -235,7 +177,17 @@ function spline(a: number, b: number, c: number, d: number, t: number) {
 export async function createBadgeScene(
   host: HTMLElement,
   copy: BadgeCopy,
-  { onLost }: { onLost: () => void },
+  {
+    onLost,
+    onGrab,
+    cursor,
+  }: {
+    onLost: () => void;
+    /** The first time someone takes hold of it. */
+    onGrab?: () => void;
+    /** What the site cursor says over the card, and while holding it. */
+    cursor?: { hover: string; held: string };
+  },
 ): Promise<BadgeScene> {
   const { front, back } = await drawPrints(copy);
   const strap = drawStrap();
@@ -330,36 +282,28 @@ export async function createBadgeScene(
   plate.position.y = -HANG;
   card.add(plate);
 
-  // The printed card: PVC with a white edge, sealed inside the acrylic.
-  const printW = PLATE_W - 0.12;
-  const printH = (printW * PRINT_H) / PRINT_W;
-  const printY = SLOT_Y - 0.075 - printH / 2;
-  const coreGeo = new ExtrudeGeometry(roundedRect(printW, printH, (PRINT_RADIUS / PRINT_W) * printW), {
-    depth: 0.009,
-    bevelEnabled: false,
-    curveSegments: 10,
-  });
-  coreGeo.translate(0, 0, -0.0045);
-  const core = new Mesh(coreGeo, new MeshStandardMaterial({ color: 0xf2fafa, roughness: 0.5 }));
-  core.position.y = printY;
-  plate.add(core);
+  // The card: white PVC core, printed both sides under a satin laminate.
+  // The prints carry the slot as a hole too, so they line up with the plastic.
+  const body = new Mesh(plateGeometry(), new MeshStandardMaterial({ color: 0xe9f2f2, roughness: 0.5, envMapIntensity: 0.7 }));
+  plate.add(body);
+  const face = DEPTH / 2 + BEVEL + 0.0004;
   const print = (map: Texture, z: number, flip: boolean) => {
-    const m = new MeshStandardMaterial({ map, roughness: 0.4, envMapIntensity: 0.9, alphaTest: 0.5 });
-    const mesh = new Mesh(new PlaneGeometry(printW, printH), m);
-    mesh.position.set(0, printY, z);
+    const m = new MeshPhysicalMaterial({
+      map,
+      roughness: 0.62,
+      clearcoat: 0.55,
+      clearcoatRoughness: 0.32,
+      envMapIntensity: 0.75,
+      alphaTest: 0.5,
+    });
+    const mesh = new Mesh(new PlaneGeometry(PLATE_W, PLATE_H), m);
+    mesh.position.z = z;
     if (flip) mesh.rotation.y = Math.PI;
     plate.add(mesh);
+    return mesh;
   };
-  print(texture(front), 0.0052, false);
-  print(texture(back), -0.0052, true);
-
-  const wear = texture(drawWear(), false);
-  const glass = new Mesh(plateGeometry(), [
-    acrylic(0.03, new Color(0.85, 0.95, 1), true, wear),
-    acrylic(0.4, new Color(0.7, 0.9, 1), false, wear),
-  ]);
-  glass.renderOrder = 2;
-  plate.add(glass);
+  const faces = [print(texture(front), face, false), print(texture(back), -face, true)];
+  const grabbable = [body, ...faces];
 
   // --- The straps: flat webbing with a real thickness ----------------------
   // Each drawn cross-section is a thin rectangle: front, right edge, back,
@@ -428,6 +372,13 @@ export async function createBadgeScene(
   const lastEndVel = new Vector3();
   // Swing of the plate about the swivel (roll, pitch), and its turn (yaw).
   let roll = 0, rollV = 0, pitch = 0, pitchV = 0, yaw = REST_YAW, yawV = 0, turn = 0;
+  // Where the pointer is (-1..1 across the stage): the card leans a little
+  // toward it (look eases after aim).
+  const aim = { x: 0, y: 0 };
+  const look = { x: 0, y: 0 };
+  // While the card is held: where the hand wants the end of the straps.
+  const grip = new Vector3();
+  let held = false;
   // The drop runs on the simulation's own clock, so a slow frame can never
   // jerk the straps: -1 until it enters.
   let dropT = -1;
@@ -455,6 +406,12 @@ export async function createBadgeScene(
     }
     for (let s = 0; s < 2; s++) p[index(s, 0)].set(anchorX(s), ANCHOR_Y + anchor.y, 0);
     for (let i = 0; i <= END; i++) {
+      if (i === END && held) {
+        // Follows the hand, a beat behind, keeping its speed for the throw.
+        prev[END].copy(p[END]);
+        p[END].lerp(grip, 1 - Math.exp(-dt * 28));
+        continue;
+      }
       if (!inv[i]) continue;
       // Webbing is light and loses its own motion quickly; the badge keeps swinging.
       const v = tmp.subVectors(p[i], prev[i]).multiplyScalar(i === END ? 0.994 : 0.982);
@@ -481,7 +438,7 @@ export async function createBadgeScene(
     lastEndVel.copy(endVel);
     const g = Math.max(GRAVITY * 0.4, GRAVITY + ay);
     rollV += (-(g / HANG) * Math.sin(roll) - (ax / HANG) * Math.cos(roll) - 2 * rollV) * dt;
-    pitchV += (-(g / HANG) * Math.sin(pitch) + (az / HANG) * Math.cos(pitch) - 2 * pitchV) * dt;
+    pitchV += (-(g / HANG) * Math.sin(pitch - look.y * 0.14) + (az / HANG) * Math.cos(pitch) - 2 * pitchV) * dt;
     roll += rollV * dt;
     pitch += pitchV * dt;
     // The hook only lets it swing so far.
@@ -489,9 +446,13 @@ export async function createBadgeScene(
       roll = Math.sign(roll) * 1.1;
       rollV *= -0.3;
     }
-    // The turn: it springs round on the swivel with a little overshoot.
-    const target = REST_YAW + turn * Math.PI;
-    yawV += (32 * (target - yaw) - 7 * yawV) * dt;
+    // The turn: it springs round on the swivel with a little overshoot. A
+    // sideways fling spins it a little, and it leans toward the pointer.
+    const k = 1 - Math.exp(-dt * 3);
+    look.x += (aim.x - look.x) * k;
+    look.y += (aim.y - look.y) * k;
+    const target = REST_YAW + turn * Math.PI + look.x * 0.26;
+    yawV += (32 * (target - yaw) - 7 * yawV - ax * 0.05) * dt;
     yaw += yawV * dt;
   };
 
@@ -518,7 +479,6 @@ export async function createBadgeScene(
     card.position.set(0, -JOINT, 0).applyMatrix4(crimpGroup.matrixWorld);
     card.rotation.set(pitch, yaw, roll);
     card.updateMatrixWorld();
-    sweep.value = -0.25 + (yaw - REST_YAW) * 0.55 + roll * 0.5 + pitch * 0.5;
 
     // The shadow falls down and to the right of the plate, thinner as it turns.
     centre.set(0, -HANG, 0).applyMatrix4(card.matrixWorld);
@@ -574,7 +534,8 @@ export async function createBadgeScene(
   let lost = false;
   let disposed = false;
   const energy = () => {
-    let e = Math.abs(rollV) + Math.abs(pitchV) + Math.abs(yawV) + Math.abs(REST_YAW + turn * Math.PI - yaw);
+    let e = Math.abs(rollV) + Math.abs(pitchV) + Math.abs(yawV) + Math.abs(REST_YAW + turn * Math.PI + look.x * 0.26 - yaw);
+    e += (Math.abs(aim.x - look.x) + Math.abs(aim.y - look.y)) * 0.2 + (held ? 1 : 0);
     for (let i = 0; i <= END; i++) if (inv[i]) e += p[i].distanceToSquared(prev[i]) * 1e4;
     return e;
   };
@@ -623,6 +584,132 @@ export async function createBadgeScene(
     if (!disposed) onLost();
   });
 
+  // --- The hand: grab it, throw it, brush past it --------------------------
+  // The stage lets clicks through (it lies over the name), so the pointer is
+  // read on the window and tested against the card itself.
+  const ray = new Raycaster();
+  const ndc = new Vector2();
+  const wall = new Plane(new Vector3(0, 0, 1), 0);
+  const at = new Vector3();
+  const offset = new Vector3();
+  const last = new Vector3();
+  let hasLast = false;
+  let hovering = false;
+  const root = document.documentElement;
+  const cast = (e: PointerEvent) => {
+    const r = canvas.getBoundingClientRect();
+    if (!r.width) return null;
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    return r;
+  };
+  const onWall = () => ray.ray.intersectPlane(wall, at);
+  const hits = () => ray.intersectObjects(grabbable, false).length > 0;
+  const ready = () => active && !lost && dropT >= DROP;
+  /** Keeps the hand within reach of both straps (and on the stage). */
+  const reach = (v: Vector3) => {
+    const L = SEG * (N - 1) * 0.985;
+    for (let k = 0; k < 3; k++) {
+      for (let s = 0; s < 2; s++) {
+        const ax = anchorX(s), ay = ANCHOR_Y + anchor.y;
+        const dx = v.x - ax, dy = v.y - ay, d = Math.hypot(dx, dy);
+        if (d > L) v.set(ax + (dx / d) * L, ay + (dy / d) * L, 0);
+      }
+    }
+    v.x = Math.max(-0.95, Math.min(0.95, v.x));
+    v.y = Math.min(TOP - 0.5, v.y);
+    return v;
+  };
+  // The site cursor reads its label from here (see CustomCursor).
+  const label = () => {
+    if (held) root.dataset.cursorLabel = cursor?.held ?? "";
+    else if (hovering) root.dataset.cursorLabel = cursor?.hover ?? "";
+    else delete root.dataset.cursorLabel;
+  };
+  const setHover = (on: boolean) => {
+    if (on === hovering) return;
+    hovering = on;
+    root.classList.toggle("badge-grab", on);
+    label();
+  };
+  const onMove = (e: PointerEvent) => {
+    if (!ready() || e.pointerType === "touch") return;
+    const r = cast(e);
+    if (!r) return;
+    // Lean toward the pointer, as if it had noticed.
+    aim.x = Math.max(-1, Math.min(1, ndc.x));
+    aim.y = Math.max(-1, Math.min(1, ndc.y));
+    if (held) {
+      if (onWall()) grip.copy(reach(at.add(offset)));
+    } else {
+      const over = hits();
+      setHover(over);
+      // Brushing across the card gives it a push.
+      if (over && onWall() && hasLast) {
+        const push = tmp.subVectors(at, last).multiplyScalar(0.3);
+        push.clampLength(0, 0.03);
+        prev[END].sub(push);
+      }
+      if (onWall()) {
+        last.copy(at);
+        hasLast = true;
+      }
+    }
+    start();
+  };
+  const onDown = (e: PointerEvent) => {
+    if (!ready() || e.button !== 0 || e.pointerType === "touch") return;
+    if (!cast(e) || !hits() || !onWall()) return;
+    e.preventDefault();
+    held = true;
+    inv[END] = 0;
+    offset.subVectors(p[END], at);
+    grip.copy(p[END]);
+    root.classList.add("badge-grabbing");
+    label();
+    onGrab?.();
+    start();
+  };
+  const onUp = () => {
+    if (!held) return;
+    held = false;
+    inv[END] = 0.25;
+    // Let go with the hand's speed, but never hard enough to tangle.
+    const fling = tmp.subVectors(p[END], prev[END]);
+    fling.clampLength(0, 0.06);
+    prev[END].subVectors(p[END], fling);
+    root.classList.remove("badge-grabbing");
+    label();
+    start();
+  };
+  const onLeave = () => {
+    aim.x = aim.y = 0;
+    hasLast = false;
+    setHover(false);
+    start();
+  };
+  window.addEventListener("pointermove", onMove, { passive: true });
+  window.addEventListener("pointerdown", onDown);
+  window.addEventListener("pointerup", onUp);
+  window.addEventListener("pointercancel", onUp);
+  document.addEventListener("pointerleave", onLeave);
+
+  /** Puts it straight at rest, already hung (turned by turnAt). */
+  const settle = (turnAt: number) => {
+    dropT = DROP;
+    anchor.x = anchor.y = 0;
+    turn = turnAt;
+    hang();
+    endVel.set(0, 0, 0);
+    lastEndVel.set(0, 0, 0);
+    roll = rollV = pitch = pitchV = yawV = 0;
+    aim.x = aim.y = look.x = look.y = 0;
+    yaw = REST_YAW + turnAt * Math.PI;
+    // Let the straps settle into how they really hang.
+    for (let i = 0; i < 600; i++) stepPhysics(STEP);
+    for (let i = 0; i <= END; i++) prev[i].copy(p[i]);
+  };
+
   update();
   host.appendChild(canvas);
   resize();
@@ -643,21 +730,19 @@ export async function createBadgeScene(
     setActive(on) {
       active = on;
       if (on) start();
-      else halt();
+      else {
+        onUp();
+        onLeave();
+        halt();
+      }
     },
-    snapshot(size, at = 0) {
+    rest() {
+      settle(turn);
+      draw();
+    },
+    snapshot(size, turnAt = 0) {
       const was = turn;
-      dropT = DROP;
-      anchor.x = anchor.y = 0;
-      turn = at;
-      hang();
-      endVel.set(0, 0, 0);
-      lastEndVel.set(0, 0, 0);
-      roll = rollV = pitch = pitchV = yawV = 0;
-      yaw = REST_YAW + at * Math.PI;
-      // Let the straps settle into how they really hang.
-      for (let i = 0; i < 600; i++) stepPhysics(STEP);
-      for (let i = 0; i <= END; i++) prev[i].copy(p[i]);
+      settle(turnAt);
       renderer.setPixelRatio(1);
       renderer.setSize(size, size, false);
       draw();
@@ -673,6 +758,13 @@ export async function createBadgeScene(
     dispose() {
       disposed = true;
       halt();
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+      document.removeEventListener("pointerleave", onLeave);
+      root.classList.remove("badge-grab", "badge-grabbing");
+      delete root.dataset.cursorLabel;
       ro.disconnect();
       scene.traverse((o) => {
         if (o instanceof Mesh) {

@@ -20,7 +20,9 @@ export type Dictionary = {
     tagline: string;
     scroll: string;
     hello: string;
-    badge: { label: string; role: string; place: string; skills: string[] };
+    /** Cursor labels over the badge: it can be grabbed, and let go. */
+    grab: { hover: string; held: string };
+    badge: { label: string; role: string; place: string; status: string; note: string; skills: string[] };
   };
   cv: {
     label: string;
@@ -96,10 +98,13 @@ const pt: Dictionary = {
     tagline: "Design, motion e sites. Com o rigor de quem aprendeu a entregar dentro de uma usina.",
     scroll: "Rolar ↓\uFE0E",
     hello: "Oi! Prazer :)",
+    grab: { hover: "Arrasta", held: "Solta" },
     badge: {
       label: "Portfólio 2026",
       role: "Designer e Audiovisual",
       place: "Resende, RJ",
+      status: "Disponível",
+      note: "bora conversar?",
       skills: ["Design", "Audiovisual", "Sites"],
     },
   },
@@ -253,10 +258,13 @@ const en: Dictionary = {
     tagline: "Design, motion and websites. With the discipline of someone who learned to deliver inside a steel plant.",
     scroll: "Scroll ↓\uFE0E",
     hello: "Hi! Nice to meet you :)",
+    grab: { hover: "Drag me", held: "Let go" },
     badge: {
       label: "Portfolio 2026",
       role: "Designer & Video",
       place: "Resende, Brazil",
+      status: "Available",
+      note: "shall we talk?",
       skills: ["Design", "Video", "Websites"],
     },
   },

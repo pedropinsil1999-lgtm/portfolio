@@ -1,19 +1,30 @@
 import { LOGO_PATH } from "@/components/ui/Logo";
 
 /** What is printed on the badge, in the page's language. */
-export type BadgeCopy = { label: string; role: string; place: string; skills: string[] };
+export type BadgeCopy = {
+  label: string;
+  role: string;
+  place: string;
+  status: string;
+  note: string;
+  skills: string[];
+};
 
-// The printed card sits inside the acrylic with a clear margin around it.
+// The card, in print pixels: a laminated PVC pass, 1 : 1.42, with a slot
+// punched near the top for the snap hook. The 3D card is built from the same
+// numbers, so the print and the plastic always line up.
 export const PRINT_W = 800;
-export const PRINT_H = 1090;
-export const PRINT_RADIUS = 34;
+export const PRINT_H = 1136;
+export const PRINT_RADIUS = 46;
+/** The punched slot: centre height, half width and half height. */
+export const SLOT = { y: 68, hw: 117, hh: 21 };
 
 const PRETO = "#042a41";
 const GRAFITE = "#004671";
 const BRANCO = "#eaffff";
 const VERMELHO = "#ff6331";
 
-/** Repeatable randomness, so the wear and grain are the same on every load. */
+/** Repeatable randomness, so the grain is the same on every load. */
 function seeded(seed: number) {
   let s = seed;
   return () => {
@@ -58,14 +69,32 @@ function logo(ctx: CanvasRenderingContext2D, x: number, y: number, size: number,
   ctx.restore();
 }
 
-/** Ink on a card is never perfectly even: a fine grain over the whole print. */
+/** The card's outline, minus the slot (transparent, so the print has the hole too). */
+function blank(ctx: CanvasRenderingContext2D) {
+  roundRect(ctx, 0, 0, PRINT_W, PRINT_H, PRINT_RADIUS);
+  ctx.fillStyle = BRANCO;
+  ctx.fill();
+}
+function punch(ctx: CanvasRenderingContext2D) {
+  ctx.save();
+  ctx.globalCompositeOperation = "destination-out";
+  roundRect(ctx, PRINT_W / 2 - SLOT.hw, SLOT.y - SLOT.hh, SLOT.hw * 2, SLOT.hh * 2, SLOT.hh);
+  ctx.fill();
+  ctx.restore();
+}
+
+/**
+ * Printed ink is never perfectly even: a fine grain over the whole card,
+ * plus a little paper tone, so the white reads as a printed card and not as
+ * a screen.
+ */
 function grain(ctx: CanvasRenderingContext2D, seed: number) {
   const img = ctx.getImageData(0, 0, PRINT_W, PRINT_H);
   const d = img.data;
   const rnd = seeded(seed);
   for (let i = 0; i < d.length; i += 4) {
     if (!d[i + 3]) continue;
-    const n = (rnd() - 0.5) * 11;
+    const n = (rnd() - 0.5) * 9;
     d[i] += n;
     d[i + 1] += n;
     d[i + 2] += n;
@@ -74,9 +103,10 @@ function grain(ctx: CanvasRenderingContext2D, seed: number) {
 }
 
 /**
- * Draws both sides of the printed card: the ID on the front (photo, name,
- * role) and the PH mark with what he does on the back. Both sides are light,
- * so the card stands out from the navy page whichever way it faces.
+ * Both sides of the card. Front: the ID, with his photo bleeding edge to
+ * edge, the name set like on the site, and whether he is available. Back:
+ * the PH mark, what he does and a handwritten line. Both are light, so the
+ * card stands out from the navy page whichever way it faces.
  */
 export async function drawPrints(copy: BadgeCopy) {
   const display = family("--font-dela-gothic");
@@ -88,85 +118,104 @@ export async function drawPrints(copy: BadgeCopy) {
     document.fonts.load(`100px ${script}`, "Henrique"),
     document.fonts.load(`30px ${label}`, copy.role),
   ]);
+  const m = 54;
 
   // Front
   const [front, f] = canvas();
+  blank(f);
+  f.save();
   roundRect(f, 0, 0, PRINT_W, PRINT_H, PRINT_RADIUS);
-  f.fillStyle = BRANCO;
-  f.fill();
+  f.clip();
 
-  const m = 52;
-  logo(f, m, 44, 46, PRETO);
-  f.font = `500 28px ${label}`;
-  f.fillStyle = "rgba(4, 42, 65, 0.72)";
+  logo(f, m, 46, 42, PRETO);
+  f.font = `500 25px ${label}`;
+  f.fillStyle = "rgba(4, 42, 65, 0.7)";
   f.textAlign = "right";
   f.textBaseline = "middle";
-  f.fillText(copy.label, PRINT_W - m, 67);
+  f.fillText(copy.label, PRINT_W - m, 68);
 
-  // Photo, cropped like the site's portrait (focus near the face).
-  const px = m, py = 118, pw = PRINT_W - m * 2, ph = 560;
-  f.save();
-  roundRect(f, px, py, pw, ph, 30);
-  f.clip();
-  const scale = Math.max(pw / photo.width, ph / photo.height);
+  // The photo runs to both edges, cropped near the face; a thin orange rule
+  // closes it off, like the colour band on a pass.
+  const py = 132, ph = 586;
+  const scale = Math.max(PRINT_W / photo.width, ph / photo.height);
   const dw = photo.width * scale, dh = photo.height * scale;
-  f.drawImage(photo, px + (pw - dw) * 0.5, py + (ph - dh) * 0.18, dw, dh);
-  const v = f.createRadialGradient(px + pw * 0.45, py + ph * 0.35, pw * 0.25, px + pw * 0.45, py + ph * 0.35, pw * 0.8);
-  v.addColorStop(0, "rgba(4, 42, 65, 0)");
-  v.addColorStop(1, "rgba(4, 42, 65, 0.5)");
-  f.fillStyle = v;
-  f.fillRect(px, py, pw, ph);
+  f.save();
+  f.beginPath();
+  f.rect(0, py, PRINT_W, ph);
+  f.clip();
+  f.drawImage(photo, (PRINT_W - dw) * 0.5, py + (ph - dh) * 0.2, dw, dh);
+  // A touch of ink density towards the bottom of the photo.
+  const fade = f.createLinearGradient(0, py + ph * 0.6, 0, py + ph);
+  fade.addColorStop(0, "rgba(4, 42, 65, 0)");
+  fade.addColorStop(1, "rgba(4, 42, 65, 0.22)");
+  f.fillStyle = fade;
+  f.fillRect(0, py, PRINT_W, ph);
   f.restore();
+  f.fillStyle = VERMELHO;
+  f.fillRect(0, py + ph, PRINT_W, 9);
 
   f.textAlign = "left";
   f.textBaseline = "alphabetic";
   f.fillStyle = PRETO;
-  f.font = `400 92px ${display}`;
-  f.fillText("Pedro", m - 2, 790);
-  f.fillStyle = "rgba(4, 42, 65, 0.85)";
-  f.font = `400 104px ${script}`;
-  f.fillText("Henrique", m + 30, 872);
+  f.font = `400 100px ${display}`;
+  f.fillText("Pedro", m - 3, py + ph + 128);
+  f.fillStyle = "rgba(4, 42, 65, 0.86)";
+  f.font = `400 108px ${script}`;
+  f.fillText("Henrique", m + 34, py + ph + 214);
 
-  f.fillStyle = "rgba(4, 42, 65, 0.8)";
-  f.font = `500 26px ${label}`;
-  f.fillText(copy.role, m, 990);
-  f.fillText(copy.place, m, 1028);
+  f.fillStyle = "rgba(4, 42, 65, 0.82)";
+  f.font = `500 25px ${label}`;
+  f.fillText(copy.role, m, 1036);
+  f.fillStyle = "rgba(4, 42, 65, 0.6)";
+  f.fillText(copy.place, m, 1072);
 
-  // Code stripes, like a pass.
-  f.fillStyle = "rgba(4, 42, 65, 0.75)";
-  const bars = [3, 1, 2, 1, 3, 2, 1, 1, 3, 1, 2, 3, 1, 2, 1, 3, 1, 1, 2, 1, 3, 2, 1, 2];
-  let bx = PRINT_W - m - 190;
-  bars.forEach((w, i) => {
-    if (i % 2 === 0) f.fillRect(bx, 966, w * 3, 62);
-    bx += w * 3 + 2;
-  });
+  // Availability, as a small printed tag in the corner.
+  f.font = `600 24px ${label}`;
+  const tw = f.measureText(copy.status).width;
+  const tagW = tw + 66, tagH = 50, tagX = PRINT_W - m - tagW, tagY = 1030;
+  roundRect(f, tagX, tagY, tagW, tagH, tagH / 2);
+  f.strokeStyle = "rgba(4, 42, 65, 0.22)";
+  f.lineWidth = 2;
+  f.stroke();
+  f.fillStyle = VERMELHO;
+  f.beginPath();
+  f.arc(tagX + 27, tagY + tagH / 2, 8, 0, Math.PI * 2);
+  f.fill();
+  f.fillStyle = PRETO;
+  f.textBaseline = "middle";
+  f.fillText(copy.status, tagX + 46, tagY + tagH / 2 + 1);
+  f.restore();
   grain(f, 7);
+  punch(f);
 
   // Back
   const [back, b] = canvas();
-  roundRect(b, 0, 0, PRINT_W, PRINT_H, PRINT_RADIUS);
-  b.fillStyle = BRANCO;
-  b.fill();
-  logo(b, (PRINT_W - 320) / 2, 200, 320, GRAFITE);
-  // A hairline, then what he does.
-  b.fillStyle = "rgba(4, 42, 65, 0.18)";
-  b.fillRect(m, 690, PRINT_W - m * 2, 2);
+  blank(b);
+  logo(b, (PRINT_W - 300) / 2, 196, 300, GRAFITE);
+  b.fillStyle = "rgba(4, 42, 65, 0.16)";
+  b.fillRect(m, 640, PRINT_W - m * 2, 2);
   b.font = `500 36px ${label}`;
   b.textBaseline = "middle";
   copy.skills.forEach((s, i) => {
-    const y = 770 + i * 70;
+    const y = 716 + i * 68;
     b.fillStyle = VERMELHO;
     b.beginPath();
-    b.arc(m + 14, y, 9, 0, Math.PI * 2);
+    b.arc(m + 12, y, 8, 0, Math.PI * 2);
     b.fill();
     b.fillStyle = "rgba(4, 42, 65, 0.88)";
-    b.fillText(s, m + 44, y);
+    b.fillText(s, m + 42, y);
   });
-  b.font = `500 26px ${label}`;
-  b.fillStyle = "rgba(4, 42, 65, 0.55)";
-  b.textAlign = "right";
-  b.fillText(copy.label, PRINT_W - m, 1010);
+  // Written by hand, a little crooked.
+  b.save();
+  b.translate(m - 4, 1040);
+  b.rotate(-0.05);
+  b.fillStyle = PRETO;
+  b.textBaseline = "alphabetic";
+  b.font = `400 98px ${script}`;
+  b.fillText(copy.note, 0, 0);
+  b.restore();
   grain(b, 11);
+  punch(b);
 
   return { front, back };
 }
@@ -223,75 +272,15 @@ export function drawStrap() {
   return { color, bump, repeat: h / 128 };
 }
 
-/**
- * Wear on the acrylic, seen only where light catches it.
- * Red: hairline scratches and dust. Green: soft smudges from handling.
- */
-export function drawWear() {
-  const [wear, ctx] = canvas(1024, 1454);
-  const rnd = seeded(23);
-  ctx.fillStyle = "#000";
-  ctx.fillRect(0, 0, wear.width, wear.height);
-  ctx.globalCompositeOperation = "lighter";
-  // Smudges
-  for (let i = 0; i < 7; i++) {
-    const x = rnd() * wear.width, y = rnd() * wear.height, r = 90 + rnd() * 190;
-    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, `rgba(0, ${Math.round(70 + rnd() * 90)}, 0, 1)`);
-    g.addColorStop(1, "rgba(0, 0, 0, 1)");
-    ctx.fillStyle = g;
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(rnd() * Math.PI);
-    ctx.scale(1, 0.45 + rnd() * 0.4);
-    ctx.translate(-x, -y);
-    ctx.fillRect(x - r, y - r, r * 2, r * 2);
-    ctx.restore();
-  }
-  // Scratches: mostly along one direction, as from sliding in and out of a pocket.
-  ctx.lineCap = "round";
-  for (let i = 0; i < 80; i++) {
-    const x = rnd() * wear.width, y = rnd() * wear.height;
-    const a = (rnd() < 0.7 ? 0.5 : rnd() * Math.PI) + (rnd() - 0.5) * 0.5;
-    const len = 12 + rnd() * rnd() * 150;
-    ctx.strokeStyle = `rgba(${Math.round(40 + rnd() * 140)}, 0, 0, 1)`;
-    ctx.lineWidth = 0.6 + rnd() * 0.9;
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.quadraticCurveTo(
-      x + Math.cos(a) * len * 0.5 + (rnd() - 0.5) * 12,
-      y + Math.sin(a) * len * 0.5 + (rnd() - 0.5) * 12,
-      x + Math.cos(a) * len,
-      y + Math.sin(a) * len,
-    );
-    ctx.stroke();
-  }
-  // Dust
-  for (let i = 0; i < 140; i++) {
-    ctx.fillStyle = `rgba(${Math.round(60 + rnd() * 120)}, 0, 0, 1)`;
-    ctx.beginPath();
-    ctx.arc(rnd() * wear.width, rnd() * wear.height, 0.6 + rnd() * 1.4, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  return wear;
-}
-
-/**
- * The soft shadow the badge throws on the wall behind it: the acrylic
- * lets most light through, the printed card does not.
- */
+/** The soft shadow the card throws on the page behind it. */
 export function drawShadow() {
   const [shadow, ctx] = canvas(256, 320);
-  // Drawn off-canvas, so only the blurred shadow of each shape lands on it.
-  const cast = (x: number, y: number, w: number, h: number, r: number, alpha: number, blur: number) => {
-    ctx.shadowColor = `rgba(0, 0, 0, ${alpha})`;
-    ctx.shadowBlur = blur;
-    ctx.shadowOffsetX = 1000;
-    ctx.fillStyle = "#000";
-    roundRect(ctx, x - 1000, y, w, h, r);
-    ctx.fill();
-  };
-  cast(58, 62, 140, 199, 12, 0.3, 22); // the plate, faint
-  cast(66, 84, 124, 169, 8, 0.75, 16); // the card, denser
+  // Drawn off-canvas, so only the blurred shadow of the shape lands on it.
+  ctx.shadowColor = "rgba(0, 0, 0, 0.8)";
+  ctx.shadowBlur = 20;
+  ctx.shadowOffsetX = 1000;
+  ctx.fillStyle = "#000";
+  roundRect(ctx, 58 - 1000, 62, 140, 199, 10);
+  ctx.fill();
   return shadow;
 }
