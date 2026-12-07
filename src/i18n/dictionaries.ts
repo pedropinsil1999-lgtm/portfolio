@@ -71,7 +71,6 @@ export type Dictionary = {
     whatsapp: string;
     preferred: string;
     linkedin: string;
-    instagram: string;
     email: string;
     cv: string;
     cvMeta: string;
@@ -192,8 +191,7 @@ const pt: Dictionary = {
     milestones: [
       { date: "2022", text: "Começo a aprender design gráfico." },
       { date: "Dez 2023", text: "Concluo o ensino médio." },
-      { date: "Fev 2025", text: "Entro em Comunicação Social na UniDomBosco-RJ." },
-      { date: "Mar 2025", text: "Início do estágio de comunicação na Rio Medical Center." },
+      { date: "Fev 2025", text: "Entro em Comunicação Social na UniDomBosco-RJ e começo o estágio de comunicação na Rio Medical Center." },
       { date: "Mai 2025", text: "Início do estágio de comunicação na ArcelorMittal." },
       { date: "Dez 2028", text: "Formatura em Comunicação Social." },
     ],
@@ -228,7 +226,6 @@ const pt: Dictionary = {
     whatsapp: "WhatsApp",
     preferred: "Resposta mais rápida",
     linkedin: "LinkedIn",
-    instagram: "Instagram",
     email: "E-mail",
     cv: "Currículo",
     cvMeta: "PDF · Português",
@@ -349,8 +346,7 @@ const en: Dictionary = {
     milestones: [
       { date: "2022", text: "I start learning graphic design." },
       { date: "Dec 2023", text: "I finish high school." },
-      { date: "Feb 2025", text: "I start Social Communication at UniDomBosco-RJ." },
-      { date: "Mar 2025", text: "Communications internship begins at Rio Medical Center." },
+      { date: "Feb 2025", text: "I start Social Communication at UniDomBosco-RJ and a communications internship at Rio Medical Center." },
       { date: "May 2025", text: "Communications internship begins at ArcelorMittal." },
       { date: "Dec 2028", text: "Graduation in Social Communication." },
     ],
@@ -385,7 +381,6 @@ const en: Dictionary = {
     whatsapp: "WhatsApp",
     preferred: "Fastest reply",
     linkedin: "LinkedIn",
-    instagram: "Instagram",
     email: "Email",
     cv: "Résumé",
     cvMeta: "PDF · English",

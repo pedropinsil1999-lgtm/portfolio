@@ -52,10 +52,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     url: `${SITE_URL}/${lang}`,
     image: `${SITE_URL}/hero/pedro-natural.webp`,
     address: { "@type": "PostalAddress", addressLocality: "Resende", addressRegion: "RJ", addressCountry: "BR" },
-    sameAs: [
-      "https://www.linkedin.com/in/pedro-henrique-pinheiro-silva-809787382/",
-      "https://www.instagram.com/pedro.diretorvisual/",
-    ],
+    sameAs: ["https://www.linkedin.com/in/pedro-henrique-pinheiro-silva-809787382/"],
   };
 
   return (
