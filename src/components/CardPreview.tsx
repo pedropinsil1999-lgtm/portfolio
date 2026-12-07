@@ -20,6 +20,12 @@ const cascade = [
   "z-10 translate-x-[14%] translate-y-[18%] group-hover/preview:translate-x-[20%] group-hover/preview:translate-y-[26%]",
 ];
 
+// Two screenshots: a closer pair, so the front one stays inside the card.
+const pair = [
+  "-translate-x-[18%] -translate-y-[17%] scale-[0.88] opacity-70 group-hover/preview:-translate-x-[22%] group-hover/preview:-translate-y-[22%]",
+  "z-10 translate-x-[3%] translate-y-[9%] group-hover/preview:translate-x-[5%] group-hover/preview:translate-y-[12%]",
+];
+
 const move = "transition-[translate,rotate,scale,opacity] duration-700 ease-[var(--ease-cine)]";
 
 /**
@@ -53,7 +59,8 @@ export default function CardPreview({ preview }: { preview: Preview }) {
   const images = preview.images.slice(0, 3);
   const positions = isArt ? preview.positions : undefined;
   // Two images: use the outer poses so they still read as a pair.
-  const pose = (i: number) => (images.length === 2 ? poses[i === 0 ? 0 : 2] : poses[i]);
+  const pose = (i: number) =>
+    images.length === 2 ? (isArt ? poses[i === 0 ? 0 : 2] : pair[i]) : poses[i];
 
   return (
     <div

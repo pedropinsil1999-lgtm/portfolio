@@ -131,7 +131,7 @@ html[data-intro="play"] {
 /* Contact links: outline words that fill left-to-right on hover/focus. */
 .contact-outline {
   color: transparent;
-  -webkit-text-stroke: 1px rgb(194 232 255 / 0.45);
+  -webkit-text-stroke: 1px rgb(194 232 255 / 0.62);
 }
 .contact-fill {
   color: var(--branco);

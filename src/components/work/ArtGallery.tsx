@@ -51,7 +51,8 @@ export default function ArtGallery({ items }: { items: Art[] }) {
     <>
       <div
         ref={grid}
-        className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-3 lg:gap-x-8"
+        // Four pieces sit in one row on wide screens (three would leave one alone).
+        className={`grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-6 sm:gap-y-14 lg:gap-x-8 ${items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
       >
         {items.map((art, i) => (
           <button
@@ -153,7 +154,7 @@ function Viewer({
   const onTouchEnd = (e: React.TouchEvent) => {
     const from = swipe.current;
     swipe.current = null;
-    if (!from) return;
+    if (!from || !e.changedTouches.length) return;
     const t1 = e.changedTouches[0];
     const dx = t1.clientX - from.x;
     const dy = t1.clientY - from.y;

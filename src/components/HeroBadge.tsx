@@ -171,8 +171,18 @@ export default function HeroBadge() {
       const holder = root.current?.querySelector<HTMLElement>("[data-badge-fade]");
       if (cover && holder) {
         let covered = false;
+        let cut = -1;
         const check = () => {
-          const now = cover.getBoundingClientRect().top <= 0;
+          const top = cover.getBoundingClientRect().top;
+          // While the card comes up, the badge is cut off at the card's top
+          // edge, so nothing of it ever shows below the card (over the next
+          // section) while the card slides over it.
+          const next = Math.max(0, Math.round(holder.getBoundingClientRect().bottom - top));
+          if (next !== cut) {
+            cut = next;
+            holder.style.clipPath = next ? `inset(-100vh -100vw ${next}px -100vw)` : "";
+          }
+          const now = top <= 0;
           if (now === covered) return;
           covered = now;
           holder.style.visibility = now ? "hidden" : "";
@@ -216,7 +226,10 @@ export default function HeroBadge() {
         settle?.kill();
         tap?.removeEventListener("pointerdown", swing);
         const holder = root.current?.querySelector<HTMLElement>("[data-badge-fade]");
-        if (holder) holder.style.visibility = "";
+        if (holder) {
+          holder.style.visibility = "";
+          holder.style.clipPath = "";
+        }
       };
     },
     { scope: root },
