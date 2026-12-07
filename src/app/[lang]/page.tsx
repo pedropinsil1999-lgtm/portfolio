@@ -6,7 +6,7 @@ import StackCards from "@/components/StackCards";
 import CtaSection from "@/components/CtaSection";
 import FeaturedCase from "@/components/work/FeaturedCase";
 import type { StackCard } from "@/components/StackCards";
-import { arts, sites } from "@/content/work";
+import { arts } from "@/content/work";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SITE_URL } from "@/lib/seo";
@@ -24,9 +24,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     // A few seconds of the B3X motion piece, silent and looping.
     {
       preview: { kind: "video", src: "/work/b3x-loop.mp4", poster: "/work/b3x-motion-poster.jpg", label: "B3X" },
-      link: work("audiovisual"),
+      link: work("motion"),
     },
-    { preview: { kind: "site", images: sites.map((s) => s.image) }, link: work("sites") },
     // Me at the plant in front, two pieces in place on either side.
     {
       preview: {
@@ -48,11 +47,15 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     "@type": "Person",
     name: "Pedro Henrique Pinheiro Silva",
     alternateName: "Pedro Henrique",
-    jobTitle: lang === "pt" ? "Designer e Audiovisual" : "Designer & Video",
+    jobTitle: "Designer",
+    email: "mailto:phdirecaovisual@gmail.com",
     url: `${SITE_URL}/${lang}`,
     image: `${SITE_URL}/hero/pedro-natural.webp`,
     address: { "@type": "PostalAddress", addressLocality: "Resende", addressRegion: "RJ", addressCountry: "BR" },
-    sameAs: ["https://www.linkedin.com/in/pedro-henrique-pinheiro-silva-809787382/"],
+    sameAs: [
+      "https://www.linkedin.com/in/pedro-henrique-pinheiro-silva-809787382/",
+      "https://www.instagram.com/pedro.diretorvisual/",
+    ],
   };
 
   return (
@@ -63,9 +66,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       />
       <HomeHero />
 
-      <CvDownload />
-
-      {/* The strongest proof right after the hero: a full project, from idea to launch. */}
+      {/* The strongest proof right after the hero: the case studies, from idea to delivery. */}
       <FeaturedCase lang={lang} className="px-4 pt-16 md:px-12 md:pt-24" />
 
       <section data-theme="preto" className="px-6 py-24 md:px-12 md:py-36">
@@ -80,6 +81,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <h2 className="sr-only">{t.services.label}</h2>
         <StackCards cards={t.services.cards.map((card, i) => ({ ...card, tone: "grafite", ...extras[i] }))} />
       </section>
+
+      {/* The résumé comes after the work: proof first, then the paperwork. */}
+      <CvDownload />
 
       <CtaSection lang={lang} t={t} />
     </>

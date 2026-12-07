@@ -85,15 +85,6 @@ export type Video = {
   silent?: boolean;
 };
 
-export type Site = {
-  slug: string;
-  name: string;
-  url: string;
-  image: string;
-  sector: Localized;
-  summary: Localized;
-};
-
 /** Visual direction pieces (all 1080×1350, 4:5). Real client work leads; the AI concept closes. */
 export const arts: Art[] = [
   {
@@ -144,8 +135,8 @@ export const arts: Art[] = [
     slug: "bic",
     src: "/work/bic.png",
     title: "BIC Cristal",
-    kind: { pt: "Peça conceitual", en: "Concept piece" },
-    client: { pt: "BIC · estudo", en: "BIC · study" },
+    kind: { pt: "Estudo autoral", en: "Self-initiated study" },
+    client: { pt: "BIC · não comissionado", en: "BIC · not commissioned" },
     about: {
       pt: "Estudo para a BIC Cristal a partir da frase “ideias só existem de verdade quando ganham forma”. As canetas saem do quadro como se o tivessem desenhado, e o balão feito à mão fecha o raciocínio.",
       en: "Study for BIC Cristal built on the line “ideas only truly exist once they take shape”. The pens rise out of the frame as if they had drawn it, and the hand-drawn bubble completes the thought.",
@@ -155,8 +146,8 @@ export const arts: Art[] = [
     slug: "its-your-time",
     src: "/work/its-your-time.png",
     title: "It's Your Time",
-    kind: { pt: "Composição com IA", en: "AI composition" },
-    client: { pt: "Walkee · conceito", en: "Walkee · concept" },
+    kind: { pt: "Conceito com IA", en: "AI concept" },
+    client: { pt: "Walkee · não comissionado", en: "Walkee · not commissioned" },
     about: {
       pt: "Anúncio conceitual para um app que conecta corredores mesmo à distância. A cena foi composta com imagem gerada por IA e finalizada com tratamento de cor e granulado; os comentários flutuando sobre a foto trazem a ideia de comunidade para dentro da imagem.",
       en: "Concept ad for an app that connects runners even when they're apart. The scene was composed from an AI-generated image and finished with colour grading and grain; the comments floating over the photo bring the idea of community into the picture.",
@@ -164,12 +155,12 @@ export const arts: Art[] = [
   },
 ];
 
-/** Audiovisual pieces, vertical 9:16. Placeholders until the files arrive. */
+/** Motion pieces, vertical 9:16. */
 export const videos: Video[] = [
   {
     slug: "b3x",
     title: { pt: "B3X", en: "B3X" },
-    kind: { pt: "Motion", en: "Motion" },
+    kind: { pt: "Motion · estudo para a marca", en: "Motion · study for the brand" },
     src: "/work/b3x-motion.mp4",
     silent: true,
     poster: "/work/b3x-motion-poster.jpg",
@@ -181,39 +172,13 @@ export const videos: Video[] = [
   {
     slug: "lincoln",
     title: { pt: "Lincoln", en: "Lincoln" },
-    kind: { pt: "Motion", en: "Motion" },
+    kind: { pt: "Motion · trabalho acadêmico", en: "Motion · university project" },
     src: "/work/lincoln-som.mp4",
     silent: true,
     poster: "/work/lincoln-som-poster.jpg",
     about: {
       pt: "Motion tipográfico construído em torno da frase \"Café tem gosto de café.\". A tipografia serifada e o verde escuro dão o tom, e o ritmo vem do movimento das palavras.",
       en: "Typographic motion built around the line \"Coffee tastes like coffee.\". The serif type and deep green set the tone, and the rhythm comes from the words in motion.",
-    },
-  },
-];
-
-/** Conversion sites (screenshots 1440×900). Summaries are drafts to review. */
-export const sites: Site[] = [
-  {
-    slug: "personal-studio",
-    name: "Personal Studio",
-    url: "https://personalstudiotest.netlify.app/",
-    image: "/work/site-personal-studio.png",
-    sector: { pt: "Personal training · Betim, MG", en: "Personal training · Betim, Brazil" },
-    summary: {
-      pt: "Landing page para personal trainer, com um caminho só até o agendamento da avaliação.",
-      en: "Landing page for a personal trainer, with a single path to booking an assessment.",
-    },
-  },
-  {
-    slug: "vo2",
-    name: "VO2 Centro de Saúde Integrada",
-    url: "https://vo2test.netlify.app/",
-    image: "/work/site-vo2.png",
-    sector: { pt: "Saúde integrada · Resende, RJ", en: "Integrated health · Resende, Brazil" },
-    summary: {
-      pt: "Site para centro de saúde integrada, do método ao agendamento, com uma narrativa em oito seções.",
-      en: "Site for an integrated health centre, from method to booking, told in eight sections.",
     },
   },
 ];

@@ -7,7 +7,8 @@ import { useI18n } from "@/i18n/I18nProvider";
 
 const WHATSAPP = "https://wa.me/5524988223137";
 const LINKEDIN = "https://www.linkedin.com/in/pedro-henrique-pinheiro-silva-809787382/";
-const EMAIL = "pedropinsil1999@gmail.com";
+const INSTAGRAM = "https://www.instagram.com/pedro.diretorvisual/";
+const EMAIL = "phdirecaovisual@gmail.com";
 const CV = {
   pt: { href: "/cv/curriculo-pedro-henrique-pt.pdf", file: "Curriculo - Pedro Henrique Pinheiro Silva.pdf" },
   en: { href: "/cv/resume-pedro-henrique-en.pdf", file: "Resume - Pedro Henrique Pinheiro Silva.pdf" },
@@ -26,6 +27,7 @@ export default function ContactLinks() {
     { label: t.contact.whatsapp, meta: `(24) 98822-3137 · ${t.contact.preferred}`, href: WHATSAPP, external: true },
     { label: t.contact.linkedin, meta: "/in/pedro-henrique-pinheiro-silva", href: LINKEDIN, external: true },
     { label: t.contact.email, meta: EMAIL, href: `mailto:${EMAIL}` },
+    { label: t.contact.instagram, meta: "@pedro.diretorvisual", href: INSTAGRAM, external: true },
     { label: t.contact.cv, meta: t.contact.cvMeta, href: CV[lang].href, download: CV[lang].file },
   ];
 

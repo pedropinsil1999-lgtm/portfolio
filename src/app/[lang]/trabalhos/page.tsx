@@ -8,10 +8,8 @@ import Halftone from "@/components/backgrounds/Halftone";
 import AmbientLight from "@/components/backgrounds/AmbientLight";
 import FilmGrain from "@/components/backgrounds/FilmGrain";
 import SectionBackdrop from "@/components/backgrounds/SectionBackdrop";
-import Noite from "@/components/backgrounds/Noite";
-import SiteShowcase from "@/components/work/SiteShowcase";
 import VideoShowcase from "@/components/work/VideoShowcase";
-import { ambientes, arts, sites, videos } from "@/content/work";
+import { ambientes, arts, videos } from "@/content/work";
 import FeaturedCase from "@/components/work/FeaturedCase";
 import { hasLocale } from "@/i18n/config";
 import { pageMeta } from "@/lib/seo";
@@ -26,8 +24,8 @@ export async function generateMetadata({
     title: getDictionary(lang).pages.work.title,
     description:
       lang === "pt"
-        ? "Trabalhos de Pedro Henrique: direção visual, audiovisual, sites e comunicação industrial, das peças no feed às ambientações na usina."
-        : "Work by Pedro Henrique: visual direction, film, websites and industrial communication, from feed posts to panels on the plant floor.",
+        ? "Trabalhos de Pedro Henrique: direção visual, motion e ambientação corporativa, das peças no feed aos painéis na usina."
+        : "Work by Pedro Henrique: visual direction, motion and environmental graphics, from feed posts to panels on the plant floor.",
   });
 }
 
@@ -52,8 +50,13 @@ export default async function Trabalhos({ params }: PageProps<"/[lang]/trabalhos
         <ProofStack items={arts} />
       </PageHero>
 
-      {/* Featured case: a full project told from idea to launch. */}
-      <FeaturedCase lang={lang} id="case-papo-dom" className="px-6 pt-20 md:px-12 md:pt-28" />
+      {/* The case studies: full projects told from idea to delivery. */}
+      <FeaturedCase
+        lang={lang}
+        id="cases"
+        heading={{ label: t.work.casesLabel, title: t.work.casesTitle }}
+        className="px-6 pt-20 md:px-12 md:pt-28"
+      />
 
       {/* Each section gets a quiet background of its own; SectionBackdrop fades
           it out at the edges so they hand over cleanly. */}
@@ -69,20 +72,12 @@ export default async function Trabalhos({ params }: PageProps<"/[lang]/trabalhos
         </div>
       </section>
 
-      <section id="audiovisual" data-theme="preto" className="relative isolate scroll-mt-24 px-6 py-20 md:px-12 md:py-28">
+      <section id="motion" data-theme="preto" className="relative isolate scroll-mt-24 px-6 py-20 md:px-12 md:py-28">
         <SectionBackdrop>
           <FilmGrain />
         </SectionBackdrop>
         <SectionHead label={t.work.videosLabel} title={t.work.videosTitle} />
         <VideoShowcase items={videos} />
-      </section>
-
-      <section id="sites" data-theme="preto" className="relative isolate scroll-mt-24 px-6 py-20 md:px-12 md:py-28">
-        <SectionBackdrop className="opacity-75">
-          <Noite seed={5} />
-        </SectionBackdrop>
-        <SectionHead label={t.work.sitesLabel} title={t.work.sitesTitle} />
-        <SiteShowcase items={sites} />
       </section>
 
       <CtaSection lang={lang} t={t} />

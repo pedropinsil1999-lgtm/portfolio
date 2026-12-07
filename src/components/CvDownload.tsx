@@ -19,16 +19,16 @@ const versions: Record<
   pt: {
     href: "/cv/curriculo-pedro-henrique-pt.pdf",
     file: "Curriculo - Pedro Henrique Pinheiro Silva.pdf",
-    size: "22 KB",
-    title: "Designer e Audiovisual",
-    sections: ["Experiência", "Formação", "Habilidades"],
+    size: "146 KB",
+    title: "Designer · Direção visual",
+    sections: ["Experiência", "Projetos", "Habilidades"],
   },
   en: {
     href: "/cv/resume-pedro-henrique-en.pdf",
     file: "Resume - Pedro Henrique Pinheiro Silva.pdf",
-    size: "21 KB",
-    title: "Designer & Video",
-    sections: ["Experience", "Education", "Skills"],
+    size: "140 KB",
+    title: "Designer · Visual direction",
+    sections: ["Experience", "Projects", "Skills"],
   },
 };
 

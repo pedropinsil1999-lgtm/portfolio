@@ -36,7 +36,7 @@ export type Dictionary = {
   statement: { label: string; text: string; highlight: string };
   services: { label: string; cta: string; reelSoon: string; cards: Card[] };
   cta: { label: string; title: string; button: string };
-  footer: { backToTop: string };
+  footer: { backToTop: string; madeBy: string };
   work: {
     artsLabel: string;
     artsTitle: string;
@@ -45,8 +45,8 @@ export type Dictionary = {
     videosLabel: string;
     videosTitle: string;
     videoSoon: string;
-    sitesLabel: string;
-    sitesTitle: string;
+    casesLabel: string;
+    casesTitle: string;
     view: string;
     openSite: string;
     shuffle: string;
@@ -71,6 +71,7 @@ export type Dictionary = {
     whatsapp: string;
     preferred: string;
     linkedin: string;
+    instagram: string;
     email: string;
     cv: string;
     cvMeta: string;
@@ -79,9 +80,9 @@ export type Dictionary = {
 
 const pt: Dictionary = {
   meta: {
-    title: "Pedro Henrique | Designer e Audiovisual",
+    title: "Pedro Henrique | Designer",
     description:
-      "Portfólio de Pedro Henrique, designer e audiovisual em Resende, RJ. Identidade, motion, vídeo e sites, com a prática de quem trabalha dentro de uma grande empresa.",
+      "Portfólio de Pedro Henrique, designer em Resende, RJ, disponível para trabalho remoto. Direção visual, motion e ambientação corporativa, com a prática de quem trabalha dentro de uma grande empresa.",
   },
   nav: {
     home: "Início",
@@ -94,18 +95,18 @@ const pt: Dictionary = {
     label: "Pedro Henrique | Portfólio",
   },
   hero: {
-    kicker: "Designer e Audiovisual | Resende, RJ",
-    tagline: "Design, motion e sites. Com o rigor de quem aprendeu a entregar dentro de uma usina.",
+    kicker: "Designer | Resende, RJ · Remoto",
+    tagline: "Direção visual, motion e ambientação. Com o rigor de quem aprendeu a entregar dentro de uma usina.",
     scroll: "Rolar ↓\uFE0E",
     hello: "Oi! Prazer :)",
     grab: { hover: "Arrasta", held: "Solta" },
     badge: {
       label: "Portfólio 2026",
-      role: "Designer e Audiovisual",
+      role: "Designer · Direção visual",
       place: "Resende, RJ",
       status: "Disponível",
       note: "bora conversar?",
-      skills: ["Design", "Audiovisual", "Sites"],
+      skills: ["Direção visual", "Motion", "Ambientação"],
     },
   },
   cv: {
@@ -137,19 +138,12 @@ const pt: Dictionary = {
       },
       {
         index: "02",
-        title: ["Áudio", "visual"],
-        spoken: "Audiovisual",
-        text: "Motion, roteiro e edição com ritmo do primeiro ao último segundo.",
-        tags: ["Motion", "Roteiro", "Captação", "Edição"],
+        title: ["Motion", ""],
+        text: "Peças animadas para redes, com ritmo do primeiro ao último segundo.",
+        tags: ["Motion", "Tipografia animada", "Reels", "Edição"],
       },
       {
         index: "03",
-        title: ["Sites", ""],
-        text: "Sites e landing pages pensados para quem chega com pressa.",
-        tags: ["Landing pages", "UI", "Estrutura de página", "Copy"],
-      },
-      {
-        index: "04",
         title: ["Ambientação", "Corporativa"],
         text: "Painéis e murais na parede da ArcelorMittal: marca, aprovação e prazo de empresa grande.",
         tags: ["Grandes formatos", "Manual de marca", "Aprovação", "Produção"],
@@ -161,17 +155,17 @@ const pt: Dictionary = {
     title: "Tem uma vaga ou um projeto?",
     button: "Vamos conversar",
   },
-  footer: { backToTop: "Voltar ao topo ↑\uFE0E" },
+  footer: { backToTop: "Voltar ao topo ↑\uFE0E", madeBy: "Site desenhado e desenvolvido por mim" },
   work: {
     artsLabel: "Direção visual",
     artsTitle: "Peças com uma ideia no centro.",
     placesLabel: "Ambientações",
     placesTitle: "As peças no lugar onde elas trabalham.",
-    videosLabel: "Audiovisual",
-    videosTitle: "Histórias com ritmo do começo ao fim.",
+    videosLabel: "Motion",
+    videosTitle: "Peças que ganham ritmo quando se mexem.",
     videoSoon: "Em breve",
-    sitesLabel: "Sites",
-    sitesTitle: "Feitos para quem chega com pressa.",
+    casesLabel: "Cases",
+    casesTitle: "Projetos contados da ideia à entrega.",
     view: "Ver",
     openSite: "Abrir site ↗\uFE0E",
     shuffle: "Embaralhar",
@@ -181,11 +175,11 @@ const pt: Dictionary = {
   pages: {
     work: {
       title: "Trabalhos",
-      note: "Design, audiovisual e sites. Uma seleção do que faço quando a ideia precisa chegar inteira.",
+      note: "Direção visual, motion e ambientação. Uma seleção do que faço quando a ideia precisa chegar inteira.",
     },
     about: {
       title: "Sobre",
-      note: "Designer e audiovisual em Resende, RJ. Do briefing à entrega, no feed, na tela e na parede.",
+      note: "Designer em Resende, RJ, trabalhando remoto. Do briefing à entrega, no feed, na tela e na parede.",
     },
     contact: {
       title: "Contato",
@@ -200,20 +194,19 @@ const pt: Dictionary = {
       { date: "Dez 2023", text: "Concluo o ensino médio." },
       { date: "Fev 2025", text: "Entro em Comunicação Social na UniDomBosco-RJ." },
       { date: "Mar 2025", text: "Início do estágio de comunicação na Rio Medical Center." },
-      { date: "Abr 2025", text: "Processo seletivo para estágio em comunicação." },
       { date: "Mai 2025", text: "Início do estágio de comunicação na ArcelorMittal." },
       { date: "Dez 2028", text: "Formatura em Comunicação Social." },
     ],
     bio: [
-      "Sou o Pedro, designer e audiovisual de Resende, no Sul Fluminense. Faço identidade, peças para redes, motion e sites, e começo todo projeto pelo mesmo lugar: entender o que a peça precisa fazer antes de abrir qualquer programa.",
-      "Desde 2025 estou na ArcelorMittal, dentro de uma usina, onde aprendi como funciona uma empresa grande: briefing, rodada de aprovação, prazo e marca seguidos à risca. Fora dela, fiz o site e os vídeos do Papo Dom e peças para marcas e criadores.",
+      "Sou o Pedro, designer de Resende, no Sul Fluminense. Faço identidade, campanhas, peças para redes, motion e ambientação, e começo todo projeto pelo mesmo lugar: entender o que a peça precisa fazer antes de abrir qualquer programa.",
+      "Desde 2025 estou na ArcelorMittal, dentro de uma usina, onde aprendi como funciona uma empresa grande: briefing, rodada de aprovação, prazo e marca seguidos à risca. Fora dela, criei a identidade (em dupla), o site e os motions do Papo Dom, e peças para marcas e criadores. Também sei construir sites: este portfólio foi desenhado e desenvolvido por mim.",
       "Agora quero levar isso para estúdios, agências e marcas que gostam de ideia bem resolvida.",
     ],
     photoAlt: "Pedro Henrique acenando, de boné e camiseta clara",
     photoCaption: "esse sou eu",
     availability: {
       title: "Disponível",
-      lines: ["Estágio na ArcelorMittal até maio de 2027.", "Aberto a vagas júnior a partir de agora."],
+      lines: ["Estágio na ArcelorMittal até maio de 2027.", "Aberto a estágio ou vaga júnior, 100% remoto, a partir de agora."],
     },
     process: {
       title: "Toda peça minha passa por cinco etapas.",
@@ -225,12 +218,17 @@ const pt: Dictionary = {
         { name: "No lugar", text: "Testo no feed, no celular e na parede." },
       ],
     },
-    tools: { title: "Ferramentas", items: [], placeholder: "Lista de ferramentas a preencher" },
+    tools: {
+      title: "Ferramentas",
+      items: ["Figma", "Photoshop", "Photopea", "DaVinci Resolve", "CapCut", "Kling", "Google Flow", "Next.js + GSAP"],
+      placeholder: "Lista de ferramentas a preencher",
+    },
   },
   contact: {
     whatsapp: "WhatsApp",
     preferred: "Resposta mais rápida",
     linkedin: "LinkedIn",
+    instagram: "Instagram",
     email: "E-mail",
     cv: "Currículo",
     cvMeta: "PDF · Português",
@@ -239,9 +237,9 @@ const pt: Dictionary = {
 
 const en: Dictionary = {
   meta: {
-    title: "Pedro Henrique | Designer & Video",
+    title: "Pedro Henrique | Designer",
     description:
-      "Portfolio of Pedro Henrique, designer and video maker in Resende, Brazil. Identity, motion, video and websites, with the discipline of someone who works inside a large company.",
+      "Portfolio of Pedro Henrique, a designer in Resende, Brazil, open to remote work. Visual direction, motion and environmental graphics, with the discipline of someone who works inside a large company.",
   },
   nav: {
     home: "Home",
@@ -254,18 +252,18 @@ const en: Dictionary = {
     label: "Pedro Henrique | Portfolio",
   },
   hero: {
-    kicker: "Designer & Video | Resende, Brazil",
-    tagline: "Design, motion and websites. With the discipline of someone who learned to deliver inside a steel plant.",
+    kicker: "Designer | Resende, Brazil · Remote",
+    tagline: "Visual direction, motion and environmental graphics. With the discipline of someone who learned to deliver inside a steel plant.",
     scroll: "Scroll ↓\uFE0E",
     hello: "Hi! Nice to meet you :)",
     grab: { hover: "Drag me", held: "Let go" },
     badge: {
       label: "Portfolio 2026",
-      role: "Designer & Video",
+      role: "Designer · Visual direction",
       place: "Resende, Brazil",
       status: "Available",
       note: "shall we talk?",
-      skills: ["Design", "Video", "Websites"],
+      skills: ["Visual direction", "Motion", "Spaces"],
     },
   },
   cv: {
@@ -297,18 +295,12 @@ const en: Dictionary = {
       },
       {
         index: "02",
-        title: ["Film &", "Video"],
-        text: "Motion, script and edit, with rhythm from the first second to the last.",
-        tags: ["Motion", "Scriptwriting", "Filming", "Editing"],
+        title: ["Motion", ""],
+        text: "Animated pieces for social, with rhythm from the first second to the last.",
+        tags: ["Motion", "Kinetic type", "Reels", "Editing"],
       },
       {
         index: "03",
-        title: ["Websites", ""],
-        text: "Websites and landing pages made for people in a hurry.",
-        tags: ["Landing pages", "UI", "Page structure", "Copy"],
-      },
-      {
-        index: "04",
         title: ["Corporate", "Spaces"],
         text: "Panels and murals on ArcelorMittal's walls: big-company brand, approvals and deadlines.",
         tags: ["Large formats", "Brand guidelines", "Approvals", "Production"],
@@ -320,17 +312,17 @@ const en: Dictionary = {
     title: "Got a role or a project?",
     button: "Let's talk",
   },
-  footer: { backToTop: "Back to top ↑\uFE0E" },
+  footer: { backToTop: "Back to top ↑\uFE0E", madeBy: "Site designed and built by me" },
   work: {
     artsLabel: "Visual direction",
     artsTitle: "Pieces built around one idea.",
     placesLabel: "In place",
     placesTitle: "The pieces where they do their job.",
-    videosLabel: "Audiovisual",
-    videosTitle: "Stories with rhythm from start to finish.",
+    videosLabel: "Motion",
+    videosTitle: "Pieces that find their rhythm when they move.",
     videoSoon: "Coming soon",
-    sitesLabel: "Websites",
-    sitesTitle: "Made for people in a hurry.",
+    casesLabel: "Case studies",
+    casesTitle: "Projects told from idea to delivery.",
     view: "View",
     openSite: "Open site ↗\uFE0E",
     shuffle: "Shuffle",
@@ -340,11 +332,11 @@ const en: Dictionary = {
   pages: {
     work: {
       title: "Work",
-      note: "Design, video and websites. A selection of what I do when an idea needs to land whole.",
+      note: "Visual direction, motion and environmental graphics. A selection of what I do when an idea needs to land whole.",
     },
     about: {
       title: "About",
-      note: "Designer and video maker in Resende, Brazil. From brief to delivery, on the feed, on screen and on the wall.",
+      note: "Designer in Resende, Brazil, working remotely. From brief to delivery, on the feed, on screen and on the wall.",
     },
     contact: {
       title: "Contact",
@@ -359,20 +351,19 @@ const en: Dictionary = {
       { date: "Dec 2023", text: "I finish high school." },
       { date: "Feb 2025", text: "I start Social Communication at UniDomBosco-RJ." },
       { date: "Mar 2025", text: "Communications internship begins at Rio Medical Center." },
-      { date: "Apr 2025", text: "Selection process for a communications internship." },
       { date: "May 2025", text: "Communications internship begins at ArcelorMittal." },
       { date: "Dec 2028", text: "Graduation in Social Communication." },
     ],
     bio: [
-      "I'm Pedro, a designer and video maker from Resende, in the south of Rio de Janeiro state. I make identities, social pieces, motion and websites, and every project starts in the same place: understanding what the piece has to do before opening any software.",
-      "Since 2025 I've been at ArcelorMittal, inside a steel plant, where I learned how a large company works: briefs, approval rounds, deadlines and brand guidelines followed to the letter. Outside it, I made the website and videos for Papo Dom, plus pieces for brands and creators.",
+      "I'm Pedro, a designer from Resende, in the south of Rio de Janeiro state. I make identities, campaigns, social pieces, motion and environmental graphics, and every project starts in the same place: understanding what the piece has to do before opening any software.",
+      "Since 2025 I've been at ArcelorMittal, inside a steel plant, where I learned how a large company works: briefs, approval rounds, deadlines and brand guidelines followed to the letter. Outside it, I co-created the identity and made the website and motion pieces for Papo Dom, plus pieces for brands and creators. I can also build websites: this portfolio was designed and built by me.",
       "Now I want to bring that to studios, agencies and brands that care about a well-solved idea.",
     ],
     photoAlt: "Pedro Henrique waving, in a cap and a light T-shirt",
     photoCaption: "that's me",
     availability: {
       title: "Available",
-      lines: ["Internship at ArcelorMittal until May 2027.", "Open to junior roles starting now."],
+      lines: ["Internship at ArcelorMittal until May 2027.", "Open to fully remote internships or junior roles, starting now."],
     },
     process: {
       title: "Every piece I make goes through five steps.",
@@ -384,12 +375,17 @@ const en: Dictionary = {
         { name: "In place", text: "I test it on the feed, on a phone and on the wall." },
       ],
     },
-    tools: { title: "Tools", items: [], placeholder: "Tool list to be filled in" },
+    tools: {
+      title: "Tools",
+      items: ["Figma", "Photoshop", "Photopea", "DaVinci Resolve", "CapCut", "Kling", "Google Flow", "Next.js + GSAP"],
+      placeholder: "Tool list to be filled in",
+    },
   },
   contact: {
     whatsapp: "WhatsApp",
     preferred: "Fastest reply",
     linkedin: "LinkedIn",
+    instagram: "Instagram",
     email: "Email",
     cv: "Résumé",
     cvMeta: "PDF · English",

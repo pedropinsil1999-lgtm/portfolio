@@ -16,8 +16,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/sobre">): 
     title: getDictionary(lang).pages.about.title,
     description:
       lang === "pt"
-        ? "Quem é Pedro Henrique, designer e audiovisual em Resende, RJ: trajetória, como trabalha e disponibilidade."
-        : "Who Pedro Henrique is, designer and video maker in Resende, Brazil: background, process and availability.",
+        ? "Quem é Pedro Henrique, designer em Resende, RJ, aberto a trabalho remoto: trajetória, como trabalha e disponibilidade."
+        : "Who Pedro Henrique is, a designer in Resende, Brazil, open to remote work: background, process and availability.",
   });
 }
 
