@@ -10,6 +10,7 @@ import { InlineScript } from "@/components/InlineScript";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollTheme from "@/components/ScrollTheme";
 import CustomCursor from "@/components/CustomCursor";
+import Started from "@/components/Started";
 import { introBootScript } from "@/lib/introScript";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -91,6 +92,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
                 <Footer />
               </div>
             </ViewTransition>
+            <Started />
           </SmoothScroll>
         </I18nProvider>
       </body>

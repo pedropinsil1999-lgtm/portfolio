@@ -73,6 +73,10 @@ body {
 .page-shell {
   background: var(--page-bg);
   color: var(--page-fg);
+  /* Safety net: nothing tilted or bleeding off the side may ever make the
+     page wider than the phone (it would slide sideways under the thumb).
+     clip, not hidden, so sticky elements inside keep working. */
+  overflow-x: clip;
 }
 /* During a page swap the backdrop behind the two pages stays dark, whatever
    colour the page canvas had at that moment. */
@@ -136,6 +140,12 @@ html[data-intro="play"] {
 }
 .contact-link:is(:hover, :focus-visible) .contact-fill {
   clip-path: inset(-25% 0 -25% 0);
+}
+/* Touch screens have no hover: the words come already filled. */
+@media (hover: none) {
+  .contact-fill {
+    clip-path: inset(-25% 0 -25% 0);
+  }
 }
 
 /* Timeline caption swaps like a subtitle. */
@@ -383,4 +393,10 @@ html.badge-grabbing:not(.has-custom-cursor) * {
 html.badge-grabbing,
 html.badge-grabbing * {
   user-select: none !important;
+}
+
+/* Until the app has started (see introScript and <Started>), what animates
+   in on load stays hidden, so it never shows, vanishes and comes back. */
+html.pre :is([data-reveal], [data-name-top], [data-name-script], [data-proof] > div, [data-contact-row]) {
+  visibility: hidden;
 }

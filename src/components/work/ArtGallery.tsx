@@ -144,6 +144,22 @@ function Viewer({
     return () => window.removeEventListener("keydown", onKey);
   }, [go, onClose]);
 
+  // Phones: a sideways swipe browses (a mostly vertical one still scrolls).
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const onTouchStart = (e: React.TouchEvent) => {
+    const t0 = e.touches[0];
+    swipe.current = e.touches.length === 1 ? { x: t0.clientX, y: t0.clientY } : null;
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const from = swipe.current;
+    swipe.current = null;
+    if (!from) return;
+    const t1 = e.changedTouches[0];
+    const dx = t1.clientX - from.x;
+    const dy = t1.clientY - from.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+  };
+
   const pill =
     "press flex h-11 items-center justify-center rounded-full bg-branco/10 px-5 label text-[0.95rem] text-branco transition-colors hover:bg-branco/20";
 
@@ -156,8 +172,10 @@ function Viewer({
       // A near-solid ground, no backdrop blur: blurring the whole (animated) page
       // behind it every frame is what made opening a piece stutter on phones.
       data-lenis-prevent
-      className="viewer fixed inset-0 z-[150] flex flex-col overflow-y-auto bg-preto/[0.97] px-4 py-4 md:px-12 md:py-6 lg:overflow-hidden"
+      className="viewer fixed inset-0 z-[150] flex flex-col overflow-y-auto overscroll-contain bg-preto/[0.97] px-4 pt-4 md:px-12 md:py-6 lg:overflow-hidden"
       onClick={(e) => e.target === e.currentTarget && onClose()}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
     >
       <div className="flex items-center justify-between">
         <span className="label text-[0.95rem] text-branco/50">
@@ -193,7 +211,9 @@ function Viewer({
         </div>
       </div>
 
-      <div className="sticky bottom-0 flex items-end justify-end gap-6">
+      {/* Stays at the bottom while the text scrolls under it, on a fade of
+          the ground so the arrows never sit on top of the words. */}
+      <div className="sticky bottom-0 -mx-4 mt-auto flex items-end justify-end gap-6 bg-gradient-to-t from-preto from-60% to-transparent px-4 pb-4 pt-8 md:mx-0 md:bg-none md:p-0">
         <div className="flex gap-2">
           <button type="button" onClick={() => go(-1)} aria-label={t.work.viewer.prev} className={pill}>
             {"←\uFE0E"}

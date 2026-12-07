@@ -81,20 +81,20 @@ export default function Header() {
 
   return (
     <header ref={header} className="site-header fixed inset-x-0 top-0 z-50">
-      <nav className="flex items-center justify-between gap-2 px-4 py-4 md:px-12 md:py-6">
+      <nav className="flex items-center justify-between gap-2 px-4 py-4 max-[374px]:px-3 md:px-12 md:py-6">
         <Link
           href={href("/")}
           data-pill
-          className={`${pill} flex h-11 items-center gap-2.5 px-3.5 font-display text-sm uppercase md:px-4`}
+          className={`${pill} flex h-11 items-center gap-2.5 px-3.5 font-display text-sm uppercase max-[374px]:px-3 md:px-4`}
           aria-label="Pedro Henrique"
         >
           <Logo className="h-[1.15rem] w-[1.15rem]" />
           <span className="hidden md:inline">Pedro Henrique</span>
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 max-[374px]:gap-1.5">
           <ul
             data-pill
-            className={`${pill} flex h-11 items-center gap-4 px-4 label text-[0.95rem] md:gap-8 md:px-6 md:text-base`}
+            className={`${pill} flex h-11 items-center gap-4 px-4 label text-[0.95rem] max-[374px]:gap-2.5 max-[374px]:px-3 max-[374px]:text-[0.8rem] md:gap-8 md:px-6 md:text-base`}
           >
             {links.map((link) => {
               const active = pathname === link.href;
@@ -124,7 +124,7 @@ export default function Header() {
             onClick={() => saveLangChoice(other)}
             aria-label={t.nav.switchLanguage}
             data-pill
-            className={`press ${pill} flex h-11 w-11 items-center justify-center label text-[0.95rem] hover:border-vermelho/60`}
+            className={`press ${pill} flex h-11 w-11 items-center justify-center label text-[0.95rem] hover:border-vermelho/60 max-[374px]:w-10`}
           >
             {other.toUpperCase()}
           </Link>

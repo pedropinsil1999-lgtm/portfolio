@@ -49,7 +49,7 @@ export default function AboutIntro() {
   );
 
   return (
-    <section ref={root} data-theme="preto" className="px-6 pb-24 pt-8 md:px-12 md:pb-36 md:pt-16">
+    <section ref={root} data-theme="preto" className="overflow-x-clip px-6 pb-24 pt-8 md:px-12 md:pb-36 md:pt-16">
       <div className="grid items-start gap-16 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-20 lg:gap-28">
         {/* The print */}
         <figure data-print className="relative mx-auto w-[min(78vw,23rem)] origin-[50%_10%] md:mt-6">

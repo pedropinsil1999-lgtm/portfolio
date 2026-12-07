@@ -227,16 +227,19 @@ export default function HeroBadge() {
       ref={root}
       aria-hidden="true"
       // A tall, see-through track down the right of the hero (and past it):
-      // the stage sticks to the top of the screen inside it until the
-      // résumé card has covered it. Sticky is handled by the browser, so the
-      // badge never trails the scroll by a frame.
+      // from tablet up, the stage sticks to the top of the screen inside it
+      // until the résumé card has covered it (sticky is handled by the
+      // browser, so it never trails the scroll by a frame). On phones it
+      // scrolls away with the hero: held in place it sat over the text.
       // The stage is a square three badges wide, so the swing never reaches
       // its edges; the straps leave through its top. Its centre sits at 70%
-      // (phones) or 84% of the width; on wide, short screens it shrinks so
-      // the badge stays above the fold.
-      className="pointer-events-none absolute right-[-42vw] top-0 z-20 h-[calc(100%+150vw+100svh)] w-[144vw] md:right-[calc(16vw-clamp(15rem,min(30vw,54svh),30rem))] md:h-[calc(100%+60rem+100svh)] md:w-[clamp(30rem,min(60vw,108svh),60rem)]"
+      // (phones) or 84% of the width. On phones it is sized by the screen
+      // height too, so the card always ends above the name (the name, the
+      // line and the scroll cue take about 21rem at the bottom); on wide,
+      // short screens it shrinks so the badge stays above the fold.
+      className="pointer-events-none absolute right-[calc(30vw-min(72vw,(100svh-21rem)*0.565))] top-0 z-20 w-[min(144vw,(100svh-21rem)*1.13)] md:right-[calc(16vw-clamp(15rem,min(30vw,54svh),30rem))] md:h-[calc(100%+60rem+100svh)] md:w-[clamp(30rem,min(60vw,108svh),60rem)]"
     >
-      <div data-badge-fade className="sticky top-0 aspect-square w-full">
+      <div data-badge-fade className="relative aspect-square w-full md:sticky md:top-0">
         <div data-badge className="absolute inset-0">
           <div data-badge-sway className="absolute inset-0 origin-top">
             <div data-badge-swing className="absolute inset-0 origin-top">
