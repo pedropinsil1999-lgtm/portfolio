@@ -21,9 +21,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const art = (...slugs: string[]) => slugs.map((s) => arts.find((a) => a.slug === s)!.src);
   const extras: Pick<StackCard, "preview" | "link">[] = [
     { preview: { kind: "art", images: art("adolfz", "adocao", "bic") }, link: work("direcao-visual") },
-    // A few seconds of the B3X motion piece, silent and looping.
+    // A few seconds of the B3X motion piece, looping (an animated image).
     {
-      preview: { kind: "video", src: "/work/b3x-loop.mp4", poster: "/work/b3x-motion-poster.jpg", label: "B3X" },
+      preview: { kind: "video", src: "/work/b3x-loop.webp", poster: "/work/b3x-motion-poster.jpg", label: "B3X" },
       link: work("motion"),
     },
     // Me at the plant in front, two pieces in place on either side.

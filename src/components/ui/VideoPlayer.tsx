@@ -128,6 +128,10 @@ export default function VideoPlayer({
         src={src}
         poster={poster}
         playsInline
+        // Our own controls only: no browser pop-out, casting or download buttons.
+        disablePictureInPicture
+        disableRemotePlayback
+        controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
         muted={muted}
         // Nothing downloads until play: the poster stands in.
         preload="none"

@@ -56,15 +56,22 @@ export default function StackCards({ cards }: { cards: StackCard[] }) {
         // and the word above dims so only the script stays lit.
         const script = wrapper.querySelector("[data-script]");
         // A one-word title ("Sites") has no script word and stays lit.
+        // It plays on its own once the card arrives, not tied to the scroll,
+        // and without the blur: a big script word blurred, masked and glowing,
+        // repainted on every scroll frame, is what made this stretch stutter.
         if (script) gsap
           .timeline({
-            scrollTrigger: { trigger: wrapper, start: "top 65%", end: "top 20%", scrub: true },
+            scrollTrigger: { trigger: wrapper, start: "top 45%", toggleActions: "play none none reverse" },
             onUpdate() {
               scriptSettle(script, this.progress() === 1);
             },
           })
-          .fromTo(script, scriptHidden, { ...scriptShown, ease: "power1.out", duration: 1 })
-          .to(wrapper.querySelector("[data-title-top]"), { color: DIM, ease: "none", duration: 0.6 }, 0.4);
+          .fromTo(
+            script,
+            { "--reveal": scriptHidden["--reveal"], opacity: 0 },
+            { "--reveal": scriptShown["--reveal"], opacity: 1, ease: "power2.out", duration: 1.1 },
+          )
+          .to(wrapper.querySelector("[data-title-top]"), { color: DIM, ease: "power1.out", duration: 0.7 }, 0.3);
         const next = wrappers[i + 1];
         if (!next) return;
         // The end is never reached (page bottom would have to hit the top of the
